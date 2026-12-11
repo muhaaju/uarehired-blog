@@ -1,0 +1,20 @@
+{{- /*
+  ad-slot.html — renders a Google AdSense ad slot.
+  Usage: {{ partial "ad-slot.html" (dict "slot" "1234567890" "format" "auto") }}
+  Controlled by params.ads.enabled in hugo.toml — set to true after AdSense approval.
+  Never shown on: About, Contact, Privacy, Disclaimer pages.
+*/ -}}
+{{- $adsEnabled  := site.Params.ads.enabled | default false }}
+{{- $noAdPages   := slice "about" "contact" "privacy" "disclaimer" }}
+{{- $pageSlug    := .ctx.File.ContentBaseName | default "" }}
+{{- $isNoAdPage  := in $noAdPages $pageSlug }}
+
+{{- if and $adsEnabled (not $isNoAdPage) }}
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="{{ site.Params.ads.publisher_id }}"
+     data-ad-slot="{{ .slot | default "0000000000" }}"
+     data-ad-format="{{ .format | default "auto" }}"
+     data-full-width-responsive="true"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+{{- end }}

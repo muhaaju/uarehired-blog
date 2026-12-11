@@ -1,0 +1,118 @@
+{{- define "main" }}
+{{- $dateStr := .File.Dir | path.Base }}
+{{- $allJobs := where .Site.RegularPages "Section" "jobs" }}
+{{- $dayJobs := where $allJobs ".Date" "eq" (time (printf "%sT00:00:00+05:30" $dateStr)) }}
+{{/* fallback: match by string prefix since time comparison can be tricky */}}
+{{- if not $dayJobs }}
+  {{- range $allJobs }}
+    {{- if eq (.Date.Format "2006-01-02") $dateStr }}
+      {{- $dayJobs = $dayJobs | append . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $itJobs    := where $dayJobs ".Params.category" "eq" "it" }}
+{{- $nonitJobs := where $dayJobs ".Params.category" "eq" "non-it" }}
+
+{{/* ── All days index for prev/next navigation ───────────────────────────── */}}
+{{- $allDays := slice }}
+{{- range $allJobs }}{{- $allDays = $allDays | append (.Date.Format "2006-01-02") }}{{- end }}
+{{- $allDays = $allDays | uniq | sort }}
+{{- $dayIdx  := 0 }}
+{{- range $i, $d := $allDays }}{{- if eq $d $dateStr }}{{- $dayIdx = $i }}{{- end }}{{- end }}
+{{- $prevDay := "" }}{{- $nextDay := "" }}
+{{- if gt $dayIdx 0 }}{{- $prevDay = index $allDays (sub $dayIdx 1) }}{{- end }}
+{{- if lt $dayIdx (sub (len $allDays) 1) }}{{- $nextDay = index $allDays (add $dayIdx 1) }}{{- end }}
+
+<style>
+.day-page-header { margin-bottom:1.2rem; }
+.day-page-header h1 { font-size:1.4rem;margin-bottom:.3rem; }
+.day-nav-links { font-size:.85rem;color:#888;display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1.2rem; }
+.day-nav-links a { color:#0088cc;text-decoration:none; }
+.day-section-heading { font-size:1rem;font-weight:700;margin:1.4rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--border,#e8e8e8); }
+.job-list { list-style:none;padding:0;margin:0; }
+.job-card { border:1px solid var(--border,#e8e8e8);border-radius:8px;padding:.85rem 1.1rem;margin-bottom:.7rem;background:var(--entry,#fff);transition:border-color .15s; }
+.job-card:hover { border-color:#0088cc; }
+.job-card h3 { margin:0 0 .3rem;font-size:.95rem; }
+.job-card h3 a { text-decoration:none;color:var(--primary,#222); }
+.job-card h3 a:hover { color:#0088cc; }
+.job-meta { font-size:.8rem;color:#666;margin-bottom:.35rem;line-height:1.5; }
+.job-meta span { margin-right:.7rem; }
+.job-badges { display:flex;flex-wrap:wrap;gap:.3rem; }
+.badge { display:inline-block;font-size:.72rem;padding:.13rem .48rem;border-radius:20px;font-weight:500;text-decoration:none; }
+.badge-role  { background:#e8f4fd;color:#0077b6; }
+.badge-loc   { background:#e8fdf0;color:#1a7a4a; }
+.badge-mnc   { background:#fff3cd;color:#856404; }
+.badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-gender{ background:#fde8e8;color:#721c24; }
+</style>
+
+<div class="day-page-header">
+  <h1>IT Jobs — {{ $dateStr }}</h1>
+  <p style="font-size:.88rem;color:#666;margin:.2rem 0 .5rem;">
+    {{ len $dayJobs }} opening{{ if ne (len $dayJobs) 1 }}s{{ end }} posted on {{ $dateStr }}
+    {{- with .Params.areas }} across {{ delimit . ", " " and " }}{{- end }}.
+    {{- with .Params.intro }} {{ . }}{{- end }}
+  </p>
+  <nav class="day-nav-links" aria-label="Day navigation">
+    {{- if $prevDay }}<a href="{{ "/days/" | relURL }}{{ $prevDay }}/">← {{ $prevDay }}</a>{{- end }}
+    <a href="{{ "/days/" | relURL }}">All days</a>
+    <a href="{{ "/" | relURL }}">All jobs</a>
+    {{- if $nextDay }}<a href="{{ "/days/" | relURL }}{{ $nextDay }}/">{{ $nextDay }} →</a>{{- end }}
+  </nav>
+</div>
+
+{{- if $itJobs }}
+<h2 class="day-section-heading">💻 IT openings ({{ len $itJobs }})</h2>
+<ul class="job-list">
+{{- range $itJobs }}
+  {{- $role   := .Params.role_category | default "" }}
+  {{- $locs   := .Params.locations | default slice }}
+  {{- $gender := .Params.gender_restriction | default "none" }}
+  <li class="job-card">
+    <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+    <div class="job-meta">
+      {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
+      {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
+      {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
+    </div>
+    <div class="job-badges">
+      {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
+      {{- range $locs }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
+      {{- if .Params.is_mnc }}<span class="badge badge-mnc">MNC</span>{{- end }}
+      {{- if ne $gender "none" }}<span class="badge badge-gender">{{ $gender }} only</span>{{- end }}
+    </div>
+  </li>
+{{- end }}
+</ul>
+{{- end }}
+
+{{- if $nonitJobs }}
+<h2 class="day-section-heading">📋 Other fresher openings ({{ len $nonitJobs }})</h2>
+<ul class="job-list">
+{{- range $nonitJobs }}
+  {{- $role   := .Params.role_category | default "" }}
+  {{- $locs   := .Params.locations | default slice }}
+  {{- $gender := .Params.gender_restriction | default "none" }}
+  <li class="job-card">
+    <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+    <div class="job-meta">
+      {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
+      {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
+      {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
+    </div>
+    <div class="job-badges">
+      <span class="badge badge-nonit">Non-IT</span>
+      {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
+      {{- range $locs }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
+      {{- if ne $gender "none" }}<span class="badge badge-gender">{{ $gender }} only</span>{{- end }}
+    </div>
+  </li>
+{{- end }}
+</ul>
+{{- end }}
+
+{{- if not $dayJobs }}
+<p style="color:#888;padding:1rem 0;">No jobs were posted on {{ $dateStr }}.</p>
+{{- end }}
+
+{{- end }}

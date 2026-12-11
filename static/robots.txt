@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /tags/
+Disallow: /roles/
+Disallow: /locations/
+Disallow: /categories/
+
+Sitemap: https://uarehired.muhammedajas.com/sitemap.xml

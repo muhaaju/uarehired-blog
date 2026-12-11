@@ -1,0 +1,34 @@
+{{- /* extend_head.html — custom <head> additions */ -}}
+
+{{- /* ── Canonical ───────────────────────────────────────────────────────── */ -}}
+<link rel="canonical" href="{{ .Permalink | absURL }}">
+
+{{- /* ── Open Graph ──────────────────────────────────────────────────────── */ -}}
+<meta property="og:type"        content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title"       content="{{ .Title | htmlEscape }}">
+<meta property="og:description" content="{{ with .RawSummary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta property="og:url"         content="{{ .Permalink | absURL }}">
+<meta property="og:site_name"   content="{{ .Site.Title }}">
+<meta property="og:locale"      content="en_IN">
+{{- with .Site.Params.ogImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+
+{{- /* ── Twitter card ─────────────────────────────────────────────────────── */ -}}
+<meta name="twitter:card"        content="summary">
+<meta name="twitter:title"       content="{{ .Title | htmlEscape }}">
+<meta name="twitter:description" content="{{ with .RawSummary }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+
+{{- /* ── noindex on taxonomy / term pages ─────────────────────────────────── */ -}}
+{{- if or (eq .Kind "taxonomy") (eq .Kind "term") }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+
+{{- /* ── noindex on old closed job pages (after 60 days) ───────────────────── */ -}}
+{{- if and (eq .Section "jobs") (eq (.Params.status | default "open") "closed") }}
+  {{- $closedDate := .Params.last_date | default (.Date.Format "2006-01-02") }}
+  {{- $cutoff := now.AddDate 0 0 -60 }}
+  {{- if lt (time $closedDate) $cutoff }}
+<meta name="robots" content="noindex, follow">
+  {{- end }}
+{{- end }}

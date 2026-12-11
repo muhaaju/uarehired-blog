@@ -1,0 +1,69 @@
+name: Daily publish
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 08:00 IST = 02:30 UTC; cron has no half-minutes, 02:00 is close enough
+  workflow_dispatch:        # manual trigger from Actions UI
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install python-frontmatter pyyaml
+
+      - name: Run import (data/inbox/*.json → content/jobs/)
+        run: |
+          if ls data/inbox/*.json 1>/dev/null 2>&1; then
+            python scripts/import_jobs.py data/inbox/*.json
+          else
+            echo "No inbox files — skipping import."
+          fi
+
+      - name: Validate jobs
+        run: python scripts/validate_jobs.py content/jobs/
+
+      - name: Create per-day stubs
+        run: python scripts/make_day_stubs.py content/jobs/ content/days/
+
+      - name: Build Hugo
+        run: hugo --minify
+
+      - name: Generate Telegram digest
+        run: python scripts/make_telegram_digest.py content/jobs/ telegram/
+
+      - name: Commit changes
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/ docs/ telegram/ data/
+          git diff --cached --quiet || git commit -m "chore: daily publish $(date -u +%Y-%m-%d) [skip ci]"
+          git push
+
+      - name: Send Telegram digest (optional)
+        if: ${{ env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/send_telegram_digest.py telegram/
