@@ -1,0 +1,7 @@
+# ads.txt — Authorised Digital Sellers
+# Place this file at the ROOT of muhammedajas.com (not this subdomain).
+# After AdSense approval, replace the line below with the one Google gives you.
+# Example format:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# See: https://support.google.com/adsense/answer/7532444

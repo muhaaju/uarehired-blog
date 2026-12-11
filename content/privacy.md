@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-description: "Privacy policy for uarehired.in."
+description: "Privacy policy for uarehired — cookies, advertising and data handling."
 layout: "page"
 url: "/privacy/"
 summary: "Privacy Policy"
@@ -8,34 +8,45 @@ summary: "Privacy Policy"
 
 *Last updated: December 2026*
 
-### What we collect
+## What we are
 
-This site is a static website hosted on GitHub Pages. We do not operate any servers, run databases, or store user accounts.
+uarehired is a static website hosted on GitHub Pages at [uarehired.muhammedajas.com](https://uarehired.muhammedajas.com). We do not operate login systems, user accounts, or comment sections.
 
-**We do not collect:**
-- Names, email addresses, or phone numbers
-- Login credentials
-- Payment information
+## Information we collect
 
-**Third-party services that may collect data:**
+**We do not collect** names, email addresses, phone numbers, or payment information directly.
 
-| Service | Purpose | Privacy policy |
-|---------|---------|---------------|
-| GitHub Pages | Hosting | [github.com/privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
-| Telegram | Channel alerts (opt-in) | [telegram.org/privacy](https://telegram.org/privacy) |
+**Server logs:** GitHub Pages records standard access logs (IP address, browser, URL, timestamp) for security and abuse prevention. We do not control or access these logs. See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-### Cookies
+**Cookies:** This site currently sets no first-party cookies. If Google AdSense is enabled in the future, it will set advertising cookies (see below).
 
-This site sets no first-party cookies. GitHub Pages may set standard server-side access logs.
+## Advertising (Google AdSense — not yet active)
 
-### External links
+We plan to apply for Google AdSense to cover hosting and operating costs. When AdSense is active:
 
-Job listings link to third-party company pages, Naukri, LinkedIn, and other job boards. Their privacy practices are governed by their own policies.
+- Google will set cookies to serve personalised ads based on your interests.
+- You can opt out at [adssettings.google.com](https://adssettings.google.com).
+- A consent banner will be shown to visitors in regions requiring consent under applicable law.
+- Our ads.txt file at the root domain declares authorised sellers.
 
-### Changes
+Until AdSense is approved and activated, **no advertising cookies are set**.
 
-We may update this page occasionally. The "last updated" date above reflects the most recent revision.
+## Analytics
 
-### Contact
+We do not currently use Google Analytics or any other analytics service.
+
+## External links
+
+Job listings link to third-party sites (Naukri, LinkedIn, technopark.in, company career pages). Their privacy practices are governed by their own policies.
+
+## Telegram
+
+Subscribing to [@uarehired](https://t.me/uarehired) on Telegram is optional. Telegram's privacy policy applies to that service.
+
+## Changes
+
+We may update this page when our data practices change. The "last updated" date reflects the latest revision.
+
+## Contact
 
 Questions? Message us on Telegram: [@uarehired](https://t.me/uarehired)

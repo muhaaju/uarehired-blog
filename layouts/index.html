@@ -6,59 +6,53 @@
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin: 1.5rem 0 1rem;
+  margin: 1.2rem 0 .8rem;
   align-items: center;
 }
-.filter-bar select {
+.filter-bar select, .filter-bar a.filter-btn {
   padding: .4rem .8rem;
   border-radius: 6px;
   border: 1px solid var(--border, #e0e0e0);
   background: var(--entry, #fff);
   color: var(--primary, #222);
-  font-size: .9rem;
+  font-size: .88rem;
   cursor: pointer;
-}
-.filter-bar .filter-reset {
-  font-size: .85rem;
-  color: #888;
   text-decoration: none;
-  padding: .4rem .6rem;
 }
-.filter-bar .filter-reset:hover { color: #0088cc; }
+.filter-bar a.filter-btn { display:inline-block; }
+.filter-reset { font-size:.85rem;color:#888;text-decoration:none;padding:.4rem .6rem; }
+.filter-reset:hover { color:#0088cc; }
 
 /* ── Job cards ──────────────────────────────────────────────────────────── */
 .job-list { list-style: none; padding: 0; margin: 0; }
 .job-card {
   border: 1px solid var(--border, #e8e8e8);
   border-radius: 8px;
-  padding: 1rem 1.2rem;
-  margin-bottom: .9rem;
+  padding: .9rem 1.1rem;
+  margin-bottom: .8rem;
   background: var(--entry, #fff);
   transition: border-color .15s;
 }
 .job-card:hover { border-color: #0088cc; }
-.job-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.job-card h3 { margin: 0 0 .3rem; font-size: .97rem; }
 .job-card h3 a { text-decoration: none; color: var(--primary, #222); }
 .job-card h3 a:hover { color: #0088cc; }
-.job-meta { font-size: .82rem; color: #666; margin-bottom: .5rem; }
+.job-meta { font-size: .82rem; color: #666; margin-bottom: .4rem; line-height:1.5; }
 .job-meta span { margin-right: .8rem; }
 .job-badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
 .badge {
-  display: inline-block;
-  font-size: .75rem;
-  padding: .18rem .55rem;
-  border-radius: 20px;
-  font-weight: 500;
-  text-decoration: none;
+  display: inline-block; font-size: .73rem;
+  padding: .15rem .5rem; border-radius: 20px;
+  font-weight: 500; text-decoration: none;
 }
-.badge-role  { background: #e8f4fd; color: #0077b6; }
-.badge-loc   { background: #e8fdf0; color: #1a7a4a; }
-.badge-date  { background: #f5f5f5; color: #555; }
-.badge-mnc   { background: #fff3cd; color: #856404; }
+.badge-role  { background:#e8f4fd;color:#0077b6; }
+.badge-loc   { background:#e8fdf0;color:#1a7a4a; }
+.badge-date  { background:#f5f5f5;color:#555; }
+.badge-mnc   { background:#fff3cd;color:#856404; }
+.badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-gender{ background:#fde8e8;color:#721c24; }
 .job-card.hidden { display: none; }
-
-/* ── No results message ─────────────────────────────────────────────────── */
-#no-results { display: none; color: #888; padding: 1rem 0; }
+#no-results { display:none; color:#888; padding:1rem 0; }
 </style>
 
 {{- with .Site.Params.homeInfoParams }}
@@ -70,60 +64,77 @@
 
 {{/* ── Build filter options from all jobs ───────────────────────────────── */}}
 {{- $allJobs := where .Site.RegularPages "Section" "jobs" }}
-{{- $roles := slice }}
-{{- $locs  := slice }}
-{{- $months := slice }}
+{{- $roles   := slice }}
+{{- $locs    := slice }}
+{{- $days    := slice }}
 {{- range $allJobs }}
   {{- with .Params.role_category }}{{- $roles = $roles | append . }}{{- end }}
-  {{- range .Params.locations }}{{- $locs = $locs | append . }}{{- end }}
-  {{- $months = $months | append (.Date.Format "2006-01") }}
+  {{- range .Params.locations     }}{{- $locs  = $locs  | append . }}{{- end }}
+  {{- $days = $days | append (.Date.Format "2006-01-02") }}
 {{- end }}
-{{- $roles  = $roles  | uniq | sort }}
-{{- $locs   = $locs   | uniq | sort }}
-{{- $months = $months | uniq | sort }}
+{{- $roles = $roles | uniq | sort }}
+{{- $locs  = $locs  | uniq | sort }}
+{{- $days  = $days  | uniq | sort }}
+{{- $days  = $days | collections.Reverse }}
 
-<div class="filter-bar">
+<div class="filter-bar" role="search" aria-label="Filter jobs">
+  <label for="filter-cat" class="sr-only">Category</label>
+  <select id="filter-cat" onchange="applyFilters()">
+    <option value="">🗂 All Categories</option>
+    <option value="it">IT</option>
+    <option value="non-it">Non-IT</option>
+  </select>
+
+  <label for="filter-role" class="sr-only">Role</label>
   <select id="filter-role" onchange="applyFilters()">
-    <option value="">🗂 All Roles</option>
+    <option value="">📋 All Roles</option>
     {{- range $roles }}<option value="{{ . }}">{{ . }}</option>{{- end }}
   </select>
 
+  <label for="filter-loc" class="sr-only">Location</label>
   <select id="filter-loc" onchange="applyFilters()">
     <option value="">📍 All Locations</option>
     {{- range $locs }}<option value="{{ . }}">{{ . }}</option>{{- end }}
   </select>
 
-  <select id="filter-month" onchange="applyFilters()">
+  <label for="filter-day" class="sr-only">Date</label>
+  <select id="filter-day" onchange="applyFiltersOrNav()">
     <option value="">📅 All Dates</option>
-    {{- range $months }}<option value="{{ . }}">{{ . }}</option>{{- end }}
+    {{- range $days }}<option value="{{ . }}">{{ . }}</option>{{- end }}
   </select>
 
-  <a href="#" class="filter-reset" onclick="resetFilters(); return false;">✕ Reset</a>
-  <span id="filter-count" style="font-size:.82rem;color:#888;margin-left:.5rem;"></span>
+  <a href="#" class="filter-reset" id="filter-reset-btn" onclick="resetFilters(); return false;">✕ Reset</a>
+  <span id="filter-count" style="font-size:.82rem;color:#888;"></span>
   <a href="{{ "/days/" | relURL }}" class="filter-reset" style="margin-left:auto;color:#0088cc;">📅 Browse by Day →</a>
 </div>
 
 <ul class="job-list" id="job-list">
 {{- range $allJobs }}
-  {{- $role  := .Params.role_category | default "" }}
-  {{- $locs2 := .Params.locations | default slice }}
-  {{- $month := .Date.Format "2006-01" }}
-  {{- $ismnc := .Params.is_mnc | default false }}
+  {{- $role   := .Params.role_category | default "" }}
+  {{- $locs2  := .Params.locations | default slice }}
+  {{- $day    := .Date.Format "2006-01-02" }}
+  {{- $cat    := .Params.category | default "it" }}
+  {{- $ismnc  := .Params.is_mnc | default false }}
+  {{- $gender := .Params.gender_restriction | default "none" }}
   <li class="job-card"
       data-role="{{ $role }}"
       data-locs="{{ delimit $locs2 "|" }}"
-      data-month="{{ $month }}">
+      data-day="{{ $day }}"
+      data-cat="{{ $cat }}">
     <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
     <div class="job-meta">
       {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
       {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
-      {{- with .Params.salary }}<span>💰 {{ . }}</span>{{- end }}
+      {{- with .Params.qualification }}<span>🎓 {{ . }}</span>{{- end }}
+      {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
     </div>
     <div class="job-badges">
+      {{- if eq $cat "non-it" }}<span class="badge badge-nonit">Non-IT</span>{{- end }}
       {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
       {{- range $locs2 }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
-      <span class="badge badge-date">{{ .Date.Format "2 Jan 2006" }}</span>
+      <a class="badge badge-date" href="{{ "/days/" | relURL }}{{ $day }}/">{{ $.Site.Pages.ByDate | first 1 }}{{ .Date.Format "2 Jan" }}</a>
       {{- if $ismnc }}<span class="badge badge-mnc">MNC</span>{{- end }}
+      {{- if ne $gender "none" }}<span class="badge badge-gender">{{ $gender }} only</span>{{- end }}
     </div>
   </li>
 {{- end }}
@@ -131,32 +142,82 @@
 
 <p id="no-results">No jobs match the selected filters. <a href="#" onclick="resetFilters(); return false;">Clear filters</a></p>
 
+<noscript>
+  <p style="font-size:.85rem;color:#888;margin-top:1rem;">Filters require JavaScript. All jobs are shown above.</p>
+</noscript>
+
 <script>
-function applyFilters() {
-  const role  = document.getElementById('filter-role').value;
-  const loc   = document.getElementById('filter-loc').value;
-  const month = document.getElementById('filter-month').value;
-  const cards = document.querySelectorAll('.job-card');
-  let visible = 0;
-  cards.forEach(c => {
-    const matchRole  = !role  || c.dataset.role  === role;
-    const matchLoc   = !loc   || c.dataset.locs.split('|').includes(loc);
-    const matchMonth = !month || c.dataset.month === month;
-    const show = matchRole && matchLoc && matchMonth;
-    c.classList.toggle('hidden', !show);
-    if (show) visible++;
-  });
-  const total = cards.length;
-  document.getElementById('filter-count').textContent =
-    (role || loc || month) ? `${visible} of ${total} jobs` : '';
-  document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
-}
-function resetFilters() {
-  ['filter-role','filter-loc','filter-month'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
+(function () {
+  /* ── Read URL params and seed selects ──────────────────────────────────── */
+  function getParam(k) {
+    return new URLSearchParams(window.location.search).get(k) || '';
+  }
+  function setParam(k, v) {
+    const p = new URLSearchParams(window.location.search);
+    if (v) p.set(k, v); else p.delete(k);
+    history.replaceState(null, '', p.toString() ? '?' + p.toString() : window.location.pathname);
+  }
+
+  const selCat  = document.getElementById('filter-cat');
+  const selRole = document.getElementById('filter-role');
+  const selLoc  = document.getElementById('filter-loc');
+  const selDay  = document.getElementById('filter-day');
+
+  selCat.value  = getParam('cat');
+  selRole.value = getParam('role');
+  selLoc.value  = getParam('loc');
+  selDay.value  = getParam('day');
+
+  /* ── Apply filters ─────────────────────────────────────────────────────── */
+  window.applyFilters = function () {
+    const cat  = selCat.value;
+    const role = selRole.value;
+    const loc  = selLoc.value;
+    const day  = selDay.value;
+
+    setParam('cat',  cat);
+    setParam('role', role);
+    setParam('loc',  loc);
+    setParam('day',  day);
+
+    const cards = document.querySelectorAll('.job-card');
+    let visible = 0;
+    cards.forEach(c => {
+      const ok =
+        (!cat  || c.dataset.cat  === cat) &&
+        (!role || c.dataset.role === role) &&
+        (!loc  || c.dataset.locs.split('|').includes(loc)) &&
+        (!day  || c.dataset.day  === day);
+      c.classList.toggle('hidden', !ok);
+      if (ok) visible++;
+    });
+    const total = cards.length;
+    const active = cat || role || loc || day;
+    document.getElementById('filter-count').textContent =
+      active ? visible + ' of ' + total + ' jobs' : '';
+    document.getElementById('no-results').style.display =
+      (active && visible === 0) ? 'block' : 'none';
+  };
+
+  /* ── Date select: navigate to /days/YYYY-MM-DD/ instead of filtering ──── */
+  window.applyFiltersOrNav = function () {
+    const day = selDay.value;
+    if (day) {
+      window.location.href = '{{ "/days/" | relURL }}' + day + '/';
+    } else {
+      applyFilters();
+    }
+  };
+
+  window.resetFilters = function () {
+    [selCat, selRole, selLoc, selDay].forEach(s => s.value = '');
+    history.replaceState(null, '', window.location.pathname);
+    applyFilters();
+  };
+
+  /* Run on load to restore state from URL */
   applyFilters();
-}
+})();
 </script>
 
 {{- end }}

@@ -1,32 +1,67 @@
 {{- define "main" }}
+{{- $job := . }}
+{{- $isClosed := or (eq .Params.status "closed") (and (.Params.last_date) (lt .Params.last_date (now.Format "2006-01-02"))) }}
+
 <article class="post-single">
+
+{{/* ── Closed banner ──────────────────────────────────────────────────────── */}}
+{{- if $isClosed }}
+<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.9rem;color:#856404;">
+  ⚠️ <strong>This job listing has closed.</strong> The last date has passed or the employer marked it closed. Check the <a href="{{ .Params.apply_url }}" rel="nofollow noopener" target="_blank">official page</a> for current openings.
+</div>
+{{- end }}
+
+{{/* ── Gender restriction banner ──────────────────────────────────────────── */}}
+{{- if and .Params.gender_restriction (ne .Params.gender_restriction "none") }}
+<div style="background:#fde8e8;border:1px solid #f5c6cb;border-radius:6px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.9rem;color:#721c24;">
+  ℹ️ <strong>This opening is restricted to {{ .Params.gender_restriction }} candidates only</strong>, as stated by the employer in the job posting.
+</div>
+{{- end }}
+
   <header class="post-header">
     <h1 class="post-title">{{ .Title }}</h1>
-    <div class="post-meta" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0;">
+    <div class="post-meta" style="font-size:.85rem;color:#666;margin:.4rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.5rem;">
       {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
       {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
       <span>📅 {{ .Date.Format "2 Jan 2006" }}</span>
     </div>
 
-    {{/* Badges */}}
-    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 1rem;">
+    {{/* ── Details table ───────────────────────────────────────────────────── */}}
+    <table class="job-details-table">
+      <tbody>
+        <tr><th>Company</th><td>{{ .Params.company | default "Not mentioned by the employer" }}{{- if .Params.is_mnc }} <span class="badge badge-mnc">MNC</span>{{- end }}</td></tr>
+        <tr><th>Location</th><td>{{ .Params.location | default "Not mentioned by the employer" }}</td></tr>
+        <tr><th>Category</th><td>{{ if eq (.Params.category | default "it") "non-it" }}Non-IT{{else}}IT{{end}}</td></tr>
+        <tr><th>Role</th><td>{{ .Params.role_category | default "Not mentioned by the employer" }}</td></tr>
+        <tr><th>Qualification</th><td>{{ .Params.qualification | default "Not mentioned by the employer" }}</td></tr>
+        <tr><th>Experience</th><td>{{ .Params.experience | default "Not mentioned by the employer" }}</td></tr>
+        <tr>
+          <th>Salary</th>
+          <td>
+            {{- if .Params.salary_text }}
+              {{ .Params.salary_text }}
+              {{- if .Params.salary_estimated }} <em style="color:#888;font-size:.82rem;">(estimated)</em>{{- end }}
+            {{- else }}Not mentioned by the employer{{- end }}
+          </td>
+        </tr>
+        <tr><th>Last date</th><td>{{ if .Params.last_date }}{{ .Params.last_date }}{{ else }}Not mentioned by the employer{{ end }}</td></tr>
+        <tr><th>Status</th><td>{{ if $isClosed }}<span style="color:#c0392b;font-weight:600;">Closed</span>{{ else }}<span style="color:#27ae60;font-weight:600;">Open</span>{{ end }}</td></tr>
+      </tbody>
+    </table>
+
+    {{/* ── Badges ──────────────────────────────────────────────────────────── */}}
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 1rem;">
+      {{- with .Params.area }}
+      <span class="badge badge-area">📌 {{ . }}</span>
+      {{- end }}
       {{- with .Params.role_category }}
-      <a href="{{ "/roles/" | relURL }}{{ . | urlize }}/"
-         style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#e8f4fd;color:#0077b6;text-decoration:none;font-weight:500;">
-        🗂 {{ . }}
-      </a>
+      <a href="{{ "/roles/" | relURL }}{{ . | urlize }}/" class="badge badge-role">🗂 {{ . }}</a>
       {{- end }}
       {{- range .Params.locations }}
-      <a href="{{ "/locations/" | relURL }}{{ . | urlize }}/"
-         style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#e8fdf0;color:#1a7a4a;text-decoration:none;font-weight:500;">
-        📍 {{ . }}
-      </a>
+      <a href="{{ "/locations/" | relURL }}{{ . | urlize }}/" class="badge badge-loc">📍 {{ . }}</a>
       {{- end }}
-      {{- with .Params.salary }}
-      <span style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#fff3cd;color:#856404;font-weight:500;">
-        💰 {{ . }}
-      </span>
-      {{- end }}
+      {{- if .Params.is_mnc }}<span class="badge badge-mnc">MNC</span>{{- end }}
+      {{- if eq (.Params.category | default "it") "non-it" }}<span class="badge badge-nonit">Non-IT</span>{{- end }}
     </div>
   </header>
 
@@ -34,51 +69,119 @@
     {{- .Content }}
   </div>
 
-  <div style="margin: 1.5rem 0 2rem;">
+  {{/* ── Apply button ────────────────────────────────────────────────────── */}}
+  {{- if not $isClosed }}
+  <div style="margin:1.5rem 0 1rem;">
     {{- with .Params.apply_url }}
-    <a href="{{ . }}" target="_blank" rel="noopener"
+    <a href="{{ . }}" target="_blank" rel="nofollow noopener"
        style="display:inline-block;background:#0088cc;color:#fff;padding:.65rem 1.8rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:1.05rem;">
-      Apply Now →
+      Apply on {{ $job.Params.source_name | default "employer's site" }} →
     </a>
     {{- end }}
   </div>
+  {{- end }}
+
+  {{/* ── How to apply ────────────────────────────────────────────────────── */}}
+  <div style="background:var(--entry,#f9f9f9);border:1px solid var(--border,#e8e8e8);border-radius:8px;padding:1rem 1.2rem;margin:1.5rem 0;font-size:.9rem;">
+    <strong>📋 Before you apply</strong>
+    <ul style="margin:.5rem 0 0 1.2rem;padding:0;line-height:1.7;">
+      <li>Keep your updated resume (PDF, under 2 MB) ready.</li>
+      <li>Collect relevant certificates: degree, internship, training courses.</li>
+      <li>Apply directly on the employer's official page using the button above.</li>
+      <li>⚠️ <strong>Legitimate employers never charge application or registration fees.</strong> Report any fee demand to us.</li>
+    </ul>
+  </div>
 
   <footer class="post-footer">
-    <p style="font-size:.82rem;color:#888;border-top:1px solid var(--border,#eee);padding-top:.8rem;">
-      Posted by <a href="https://t.me/uarehired">@uarehired</a> — IT Jobs for Kerala Freshers.<br>
-      ⚠️ Legitimate employers never charge fees. Verify before you apply.
+    <p style="font-size:.82rem;color:#888;border-top:1px solid var(--border,#eee);padding-top:.8rem;margin-top:1.5rem;">
+      Posted by <a href="https://t.me/uarehired">@uarehired</a> — IT Jobs for Kerala Freshers.
+      Last verified: {{ .Params.verified_date | default (.Date.Format "2006-01-02") }}.
+      &nbsp;·&nbsp;
+      <a href="{{ "/contact/" | relURL }}">Report a wrong or scam listing</a>
     </p>
-    {{/* Tag links */}}
     {{- with .Params.tags }}
     <ul class="post-tags" style="margin-top:.5rem;">
       {{- range . }}<li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{- end }}
     </ul>
     {{- end }}
   </footer>
+
+  {{/* ── Related jobs ────────────────────────────────────────────────────── */}}
+  {{- $related := where .Site.RegularPages "Section" "jobs" }}
+  {{- $related  = where $related ".Params.status" "ne" "closed" }}
+  {{- $related  = where $related ".File.Path" "ne" .File.Path }}
+  {{- $thisArea := .Params.area | default "" }}
+  {{- $thisRole := .Params.role_category | default "" }}
+  {{- $byArea   := where $related ".Params.area" $thisArea }}
+  {{- $byRole   := where $related ".Params.role_category" $thisRole }}
+  {{- $combined := ($byArea | append $byRole) | uniq }}
+  {{- $combined  = first 4 $combined }}
+  {{- if $combined }}
+  <div style="margin-top:2rem;">
+    <h3 style="font-size:1rem;margin-bottom:.8rem;">📌 Related openings</h3>
+    <ul style="list-style:none;padding:0;margin:0;">
+    {{- range $combined }}
+      <li style="border:1px solid var(--border,#e8e8e8);border-radius:6px;padding:.6rem .9rem;margin-bottom:.5rem;font-size:.9rem;">
+        <a href="{{ .Permalink }}" style="text-decoration:none;color:var(--primary,#222);font-weight:500;">{{ .Title }}</a>
+        <span style="color:#888;font-size:.82rem;display:block;">{{ .Params.company }} · {{ .Params.role_category }}</span>
+      </li>
+    {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+
 </article>
 
+<style>
+.job-details-table { width:100%;border-collapse:collapse;margin:.5rem 0 1rem;font-size:.88rem; }
+.job-details-table th { text-align:left;padding:.35rem .7rem .35rem 0;color:#666;font-weight:500;width:38%;vertical-align:top; }
+.job-details-table td { padding:.35rem 0;color:var(--primary,#222); }
+.job-details-table tr { border-bottom:1px solid var(--border,#f0f0f0); }
+.badge { display:inline-block;font-size:.75rem;padding:.18rem .55rem;border-radius:20px;font-weight:500;text-decoration:none; }
+.badge-role  { background:#e8f4fd;color:#0077b6; }
+.badge-loc   { background:#e8fdf0;color:#1a7a4a; }
+.badge-mnc   { background:#fff3cd;color:#856404; }
+.badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-area  { background:#f5f5f5;color:#555; }
+</style>
+
+{{/* ── JobPosting JSON-LD — only when required fields are present ─────── */}}
+{{- $hasOrg  := and .Params.company (ne .Params.company "Not mentioned by the employer") }}
+{{- $hasLoc  := .Params.location }}
+{{- $hasSal  := and .Params.salary_text (not .Params.salary_estimated) }}
+{{- if and $hasOrg $hasLoc }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
   "@type": "JobPosting",
   "title": {{ .Title | jsonify }},
+  "description": {{ .RawSummary | default .Title | jsonify }},
+  "datePosted": {{ .Date.Format "2006-01-02" | jsonify }},
   "hiringOrganization": {
     "@type": "Organization",
-    "name": {{ .Params.company | default "" | jsonify }}
+    "name": {{ .Params.company | jsonify }}
   },
   "jobLocation": {
     "@type": "Place",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": {{ .Params.location | default "" | jsonify }},
+      "addressLocality": {{ .Params.location_city | default .Params.location | jsonify }},
+      "addressRegion": {{ .Params.location_state | default "Kerala" | jsonify }},
       "addressCountry": "IN"
     }
-  },
-  "employmentType": "FULL_TIME",
-  "datePosted": {{ .Date.Format "2006-01-02" | jsonify }},
-  "description": {{ .RawSummary | default .Title | jsonify }},
-  "directApply": true,
+  }
+  {{- if .Params.last_date }},
+  "validThrough": {{ printf "%sT23:59:59+05:30" .Params.last_date | jsonify }}
+  {{- end }}
+  {{- if $hasSal }},
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "INR",
+    "value": {{ .Params.salary_text | jsonify }}
+  }
+  {{- end }},
   "url": {{ .Params.apply_url | default .Permalink | jsonify }}
 }
 </script>
+{{- end }}
 {{- end }}

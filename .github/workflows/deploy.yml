@@ -15,7 +15,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive   # pulls PaperMod theme
+          submodules: recursive
           fetch-depth: 0
 
       - name: Setup Hugo

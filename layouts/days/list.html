@@ -1,139 +1,47 @@
 {{- define "main" }}
-
-<style>
-/* ── Per-day page ────────────────────────────────────────────────────────── */
-.day-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin: 1.2rem 0 1.6rem;
-}
-.day-nav a {
-  padding: .3rem .75rem;
-  border: 1px solid var(--border, #e0e0e0);
-  border-radius: 20px;
-  font-size: .82rem;
-  text-decoration: none;
-  color: var(--primary, #222);
-  background: var(--entry, #fff);
-  transition: background .15s, color .15s;
-}
-.day-nav a:hover,
-.day-nav a.active { background: #0088cc; color: #fff; border-color: #0088cc; }
-
-.day-section { margin-bottom: 2.2rem; }
-.day-heading {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 0 0 .8rem;
-  padding-bottom: .3rem;
-  border-bottom: 2px solid var(--border, #e8e8e8);
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-}
-.day-count {
-  font-size: .78rem;
-  font-weight: 400;
-  color: #888;
-  background: #f5f5f5;
-  padding: .15rem .5rem;
-  border-radius: 20px;
-}
-
-/* reuse job-card styles from index */
-.job-list { list-style: none; padding: 0; margin: 0; }
-.job-card {
-  border: 1px solid var(--border, #e8e8e8);
-  border-radius: 8px;
-  padding: .85rem 1.1rem;
-  margin-bottom: .7rem;
-  background: var(--entry, #fff);
-  transition: border-color .15s;
-}
-.job-card:hover { border-color: #0088cc; }
-.job-card h3 { margin: 0 0 .3rem; font-size: .97rem; }
-.job-card h3 a { text-decoration: none; color: var(--primary, #222); }
-.job-card h3 a:hover { color: #0088cc; }
-.job-meta { font-size: .8rem; color: #666; margin-bottom: .4rem; }
-.job-meta span { margin-right: .8rem; }
-.job-badges { display: flex; flex-wrap: wrap; gap: .3rem; }
-.badge {
-  display: inline-block;
-  font-size: .73rem;
-  padding: .15rem .5rem;
-  border-radius: 20px;
-  font-weight: 500;
-  text-decoration: none;
-}
-.badge-role { background: #e8f4fd; color: #0077b6; }
-.badge-loc  { background: #e8fdf0; color: #1a7a4a; }
-.badge-mnc  { background: #fff3cd; color: #856404; }
-</style>
-
 {{- $jobPages := where .Site.RegularPages "Section" "jobs" }}
 {{- $groups   := $jobPages.GroupByDate "2006-01-02" "desc" }}
+
+<style>
+.day-index-list { list-style:none;padding:0;margin:0; }
+.day-index-item {
+  display:flex;align-items:center;justify-content:space-between;
+  border:1px solid var(--border,#e8e8e8);border-radius:8px;
+  padding:.7rem 1rem;margin-bottom:.5rem;background:var(--entry,#fff);
+  transition:border-color .15s;
+}
+.day-index-item:hover { border-color:#0088cc; }
+.day-index-item a { text-decoration:none;color:var(--primary,#222);font-weight:500; }
+.day-index-item a:hover { color:#0088cc; }
+.day-count-pill {
+  font-size:.75rem;background:#f0f4ff;color:#0077b6;
+  padding:.15rem .55rem;border-radius:20px;font-weight:500;white-space:nowrap;
+}
+</style>
 
 <p style="font-size:.88rem;color:#888;margin:.3rem 0 1.2rem;">
   {{ len $jobPages }} jobs across {{ len $groups }} days.
   &nbsp;·&nbsp; <a href="{{ "/" | relURL }}">← All jobs</a>
 </p>
 
-{{/* ── Date quick-jump nav ──────────────────────────────────────────────── */}}
-<nav class="day-nav" aria-label="Jump to date">
-  {{- range $groups }}
-  <a href="#day-{{ .Key | replaceRE "[^0-9]" "" }}">{{ .Key }}</a>
-  {{- end }}
-</nav>
-
-{{/* ── One section per day ─────────────────────────────────────────────── */}}
+<ul class="day-index-list">
 {{- range $groups }}
-{{- $dayId := .Key | replaceRE "[^0-9]" "" }}
-<section class="day-section" id="day-{{ $dayId }}">
-  <h2 class="day-heading">
-    📅 {{ .Key }}
-    <span class="day-count">{{ len .Pages }} job{{ if gt (len .Pages) 1 }}s{{ end }}</span>
-  </h2>
-  <ul class="job-list">
-  {{- range .Pages }}
-    {{- $role  := .Params.role_category | default "" }}
-    {{- $locs  := .Params.locations | default slice }}
-    {{- $ismnc := .Params.is_mnc | default false }}
-    <li class="job-card">
-      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-      <div class="job-meta">
-        {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
-        {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
-        {{- with .Params.salary }}<span>💰 {{ . }}</span>{{- end }}
-      </div>
-      <div class="job-badges">
-        {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
-        {{- range $locs }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
-        {{- if $ismnc }}<span class="badge badge-mnc">MNC</span>{{- end }}
-      </div>
-    </li>
-  {{- end }}
-  </ul>
-</section>
+{{- $dateStr := .Key }}
+<li class="day-index-item">
+  <div>
+    <a href="{{ "/days/" | relURL }}{{ $dateStr }}/">📅 {{ $dateStr }}</a>
+    <span style="font-size:.8rem;color:#888;margin-left:.5rem;">
+      {{- $it := 0 }}{{- $nonit := 0 }}
+      {{- range .Pages }}
+        {{- if eq (.Params.category | default "it") "non-it" }}{{- $nonit = add $nonit 1 }}
+        {{- else }}{{- $it = add $it 1 }}{{- end }}
+      {{- end }}
+      {{ $it }} IT{{- if $nonit }}, {{ $nonit }} Non-IT{{- end }}
+    </span>
+  </div>
+  <span class="day-count-pill">{{ len .Pages }} jobs</span>
+</li>
 {{- end }}
-
-<script>
-/* Highlight the active anchor in the nav as you scroll */
-(function () {
-  const links = document.querySelectorAll('.day-nav a');
-  const sections = Array.from(document.querySelectorAll('.day-section'));
-  if (!sections.length) return;
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.toggle(
-          'active', l.getAttribute('href') === '#' + e.target.id
-        ));
-      }
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  sections.forEach(s => obs.observe(s));
-})();
-</script>
+</ul>
 
 {{- end }}
