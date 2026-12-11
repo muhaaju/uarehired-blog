@@ -1,0 +1,84 @@
+{{- define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0;">
+      {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
+      {{- with .Params.location }}<span>📍 {{ . }}</span>{{- end }}
+      <span>📅 {{ .Date.Format "2 Jan 2006" }}</span>
+    </div>
+
+    {{/* Badges */}}
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 1rem;">
+      {{- with .Params.role_category }}
+      <a href="{{ "/roles/" | relURL }}{{ . | urlize }}/"
+         style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#e8f4fd;color:#0077b6;text-decoration:none;font-weight:500;">
+        🗂 {{ . }}
+      </a>
+      {{- end }}
+      {{- range .Params.locations }}
+      <a href="{{ "/locations/" | relURL }}{{ . | urlize }}/"
+         style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#e8fdf0;color:#1a7a4a;text-decoration:none;font-weight:500;">
+        📍 {{ . }}
+      </a>
+      {{- end }}
+      {{- with .Params.salary }}
+      <span style="display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:20px;background:#fff3cd;color:#856404;font-weight:500;">
+        💰 {{ . }}
+      </span>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="post-content">
+    {{- .Content }}
+  </div>
+
+  <div style="margin: 1.5rem 0 2rem;">
+    {{- with .Params.apply_url }}
+    <a href="{{ . }}" target="_blank" rel="noopener"
+       style="display:inline-block;background:#0088cc;color:#fff;padding:.65rem 1.8rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:1.05rem;">
+      Apply Now →
+    </a>
+    {{- end }}
+  </div>
+
+  <footer class="post-footer">
+    <p style="font-size:.82rem;color:#888;border-top:1px solid var(--border,#eee);padding-top:.8rem;">
+      Posted by <a href="https://t.me/uarehired">@uarehired</a> — IT Jobs for Kerala Freshers.<br>
+      ⚠️ Legitimate employers never charge fees. Verify before you apply.
+    </p>
+    {{/* Tag links */}}
+    {{- with .Params.tags }}
+    <ul class="post-tags" style="margin-top:.5rem;">
+      {{- range . }}<li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{- end }}
+    </ul>
+    {{- end }}
+  </footer>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": {{ .Title | jsonify }},
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": {{ .Params.company | default "" | jsonify }}
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": {{ .Params.location | default "" | jsonify }},
+      "addressCountry": "IN"
+    }
+  },
+  "employmentType": "FULL_TIME",
+  "datePosted": {{ .Date.Format "2006-01-02" | jsonify }},
+  "description": {{ .RawSummary | default .Title | jsonify }},
+  "directApply": true,
+  "url": {{ .Params.apply_url | default .Permalink | jsonify }}
+}
+</script>
+{{- end }}

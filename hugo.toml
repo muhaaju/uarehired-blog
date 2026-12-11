@@ -1,0 +1,58 @@
+baseURL = "https://uarehired.muhammedajas.com/"
+locale = "en-IN"
+title = "uarehired — IT Jobs for Kerala Freshers"
+theme = "PaperMod"
+paginate = 20
+publishDir = "docs"
+enableRobotsTXT = true
+buildDrafts = false
+
+[params]
+  description = "Daily IT job listings for fresh graduates in Kerala, Bengaluru and Chennai — curated by @uarehired on Telegram."
+  author = "uarehired"
+  homeInfoParams = { Title = "🧑‍💻 IT Jobs for Kerala Freshers", Content = "Fresh IT opportunities posted daily. Scam-filtered and classified for recent graduates.\n\n📲 **Follow [@uarehired](https://t.me/uarehired) on Telegram** to get instant alerts." }
+  ShowReadingTime = false
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = false
+  ShowFullTextinRSS = true
+  disableScrollToTop = false
+  comments = false
+  hidemeta = false
+  hideSummary = false
+  showtoc = false
+
+[params.profileMode]
+  enabled = false
+
+[[params.socialIcons]]
+  name = "telegram"
+  url = "https://t.me/uarehired"
+
+[[menus.main]]
+  name   = "About"
+  url    = "/about/"
+  weight = 10
+
+[[menus.main]]
+  name   = "Contact"
+  url    = "/contact/"
+  weight = 20
+
+[[menus.main]]
+  name   = "Privacy"
+  url    = "/privacy/"
+  weight = 30
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  location = "locations"
+  role = "roles"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow raw HTML in Markdown (needed for JSON-LD script tags)
