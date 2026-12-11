@@ -2,7 +2,7 @@ name: Deploy Hugo blog
 
 on:
   push:
-    branches: [master]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
