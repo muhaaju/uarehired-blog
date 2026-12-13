@@ -1,0 +1,33 @@
+name: Send one Telegram message
+
+# Manual only. Sends the text you give it to the Telegram channel, with the bot that already posts the daily digest
+# (this repo's secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID). For one-off posts, such as the links of a special video.
+# Nothing else in the repo is touched.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "The message text"
+        required: true
+      preview:
+        description: "Show link previews in the message: true or false"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send the message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MESSAGE_TEXT: ${{ inputs.text }}
+          LINK_PREVIEW: ${{ inputs.preview }}
+        run: python3 scripts/send_telegram_message.py
