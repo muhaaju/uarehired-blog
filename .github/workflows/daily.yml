@@ -50,6 +50,9 @@ jobs:
       - name: Build Hugo
         run: hugo --minify
 
+      - name: Make old-style job links open the job page
+        run: python scripts/make_old_link_redirects.py docs/
+
       - name: Generate Telegram digest
         run: python scripts/make_telegram_digest.py content/jobs/ telegram/
 
