@@ -51,6 +51,7 @@
 
     {{/* ── Badges ──────────────────────────────────────────────────────────── */}}
     <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 1rem;">
+      {{- if partial "is-internship.html" . }}<span class="badge badge-intern">Internship</span>{{- end }}
       {{- with .Params.area }}
       <span class="badge badge-area">📌 {{ . }}</span>
       {{- end }}
@@ -142,6 +143,7 @@
 .badge-loc   { background:#e8fdf0;color:#1a7a4a; }
 .badge-mnc   { background:#fff3cd;color:#856404; }
 .badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-intern{ background:#e0f7fa;color:#006064; }
 .badge-area  { background:#f5f5f5;color:#555; }
 </style>
 
