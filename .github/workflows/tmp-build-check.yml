@@ -1,0 +1,25 @@
+name: tmp build check
+on:
+  push:
+    branches: [tmp-build-check-internship]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: false
+      - name: Build into a temp folder (nothing is committed)
+        run: hugo --minify --destination /tmp/out
+      - name: Look for the new pieces
+        run: |
+          echo "internship cards: $(grep -oE 'data-type="?internship' /tmp/out/index.html | wc -l)"
+          echo "job cards:        $(grep -oE 'data-type="?job' /tmp/out/index.html | wc -l)"
+          echo "filter select:    $(grep -oE 'id="?filter-type' /tmp/out/index.html | wc -l)"
+          echo "intern badges:    $(grep -oE 'badge-intern[^>]*>Internship' /tmp/out/index.html | wc -l)"
+          echo "job page badge:   $(grep -l 'badge-intern' -r /tmp/out/jobs 2>/dev/null | wc -l) page(s)"
+          echo "day page badge:   $(grep -l 'badge-intern' -r /tmp/out/days 2>/dev/null | wc -l) page(s)"
