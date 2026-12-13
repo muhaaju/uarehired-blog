@@ -57,7 +57,9 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add content/ docs/ telegram/ data/
+          git add content/ docs/ telegram/
+          # data/ only exists once an inbox file has been added; naming a missing folder makes git add fail
+          if [ -d data ]; then git add data/; fi
           git diff --cached --quiet || git commit -m "chore: daily publish $(date -u +%Y-%m-%d) [skip ci]"
           git push
 
