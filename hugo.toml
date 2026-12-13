@@ -27,6 +27,9 @@ buildDrafts   = false
   # AdSense — set to true after approval
   [params.ads]
     enabled = false
+    # Your AdSense publisher ID (ca-pub-0000000000000000), from AdSense > Account > Settings. Leave empty until you have it.
+    # With it set, the AdSense script is added to every page except About, Contact, Privacy and Disclaimer.
+    publisher_id = ""
 
 [params.profileMode]
   enabled = false
