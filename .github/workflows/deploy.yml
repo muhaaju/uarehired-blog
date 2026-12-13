@@ -27,6 +27,9 @@ jobs:
       - name: Build
         run: hugo --minify
 
+      - name: Make old-style job links open the job page
+        run: python3 scripts/make_old_link_redirects.py docs/
+
       - name: Commit built docs back to main
         run: |
           git config user.name  "github-actions[bot]"
