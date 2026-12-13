@@ -1,0 +1,43 @@
+name: Build check
+
+# Builds the site for every pull request and checks it, without committing anything.
+# (The real build and publish is deploy.yml, which runs after a merge to main.)
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "latest"
+          extended: false
+
+      - name: Build the site as it is
+        run: hugo --minify --destination /tmp/site
+
+      - name: No AdSense script while no publisher ID is set
+        run: |
+          if grep -rq "adsbygoogle.js" /tmp/site; then
+            echo "AdSense script found although publisher_id is empty"; exit 1
+          fi
+
+      - name: AdSense script appears with an ID, but never on the legal pages
+        run: |
+          printf '[params.ads]\n  publisher_id = "ca-pub-1234567890123456"\n' > /tmp/ads-test.toml
+          hugo --minify --config hugo.toml,/tmp/ads-test.toml --destination /tmp/site-ads
+          grep -q "adsbygoogle.js?client=ca-pub-1234567890123456" /tmp/site-ads/index.html
+          for page in about contact privacy disclaimer; do
+            if grep -q "adsbygoogle.js" "/tmp/site-ads/$page/index.html"; then
+              echo "AdSense script found on the $page page"; exit 1
+            fi
+          done
+          echo "AdSense script checks passed"

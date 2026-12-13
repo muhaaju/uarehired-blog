@@ -32,3 +32,14 @@
 <meta name="robots" content="noindex, follow">
   {{- end }}
 {{- end }}
+
+{{- /* ── Google AdSense loader ───────────────────────────────────────────────
+  Added only when params.ads.publisher_id is set in hugo.toml (ca-pub-...). Never on About, Contact, Privacy or
+  Disclaimer. This one script lets AdSense verify the site and run Auto ads; ad units placed by hand also need
+  params.ads.enabled = true (see partials/ad-slot.html). */ -}}
+{{- $adsClient := site.Params.ads.publisher_id | default "" }}
+{{- $adSlug := "" }}
+{{- with .File }}{{ $adSlug = .ContentBaseName }}{{ end }}
+{{- if and $adsClient (not (in (slice "about" "contact" "privacy" "disclaimer") $adSlug)) }}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $adsClient }}" crossorigin="anonymous"></script>
+{{- end }}
