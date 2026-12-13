@@ -43,6 +43,7 @@
 .badge-loc   { background:#e8fdf0;color:#1a7a4a; }
 .badge-mnc   { background:#fff3cd;color:#856404; }
 .badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-intern{ background:#e0f7fa;color:#006064; }
 .badge-gender{ background:#fde8e8;color:#721c24; }
 </style>
 
@@ -76,6 +77,7 @@
       {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
     </div>
     <div class="job-badges">
+      {{- if partial "is-internship.html" . }}<span class="badge badge-intern">Internship</span>{{- end }}
       {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
       {{- range $locs }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
       {{- if .Params.is_mnc }}<span class="badge badge-mnc">MNC</span>{{- end }}
@@ -101,6 +103,7 @@
       {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
     </div>
     <div class="job-badges">
+      {{- if partial "is-internship.html" . }}<span class="badge badge-intern">Internship</span>{{- end }}
       <span class="badge badge-nonit">Non-IT</span>
       {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
       {{- range $locs }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}

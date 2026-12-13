@@ -50,6 +50,7 @@
 .badge-date  { background:#f5f5f5;color:#555; }
 .badge-mnc   { background:#fff3cd;color:#856404; }
 .badge-nonit { background:#f0e6ff;color:#6a0dad; }
+.badge-intern{ background:#e0f7fa;color:#006064; }
 .badge-gender{ background:#fde8e8;color:#721c24; }
 .job-card.hidden { display: none; }
 #no-results { display:none; color:#888; padding:1rem 0; }
@@ -85,6 +86,13 @@
     <option value="non-it">Non-IT</option>
   </select>
 
+  <label for="filter-type" class="sr-only">Job type</label>
+  <select id="filter-type" onchange="applyFilters()">
+    <option value="">💼 All Job Types</option>
+    <option value="internship">🎓 Internships</option>
+    <option value="job">Jobs (no internships)</option>
+  </select>
+
   <label for="filter-role" class="sr-only">Role</label>
   <select id="filter-role" onchange="applyFilters()">
     <option value="">📋 All Roles</option>
@@ -114,13 +122,15 @@
   {{- $locs2  := .Params.locations | default slice }}
   {{- $day    := .Date.Format "2006-01-02" }}
   {{- $cat    := .Params.category | default "it" }}
+  {{- $isIntern := partial "is-internship.html" . }}
   {{- $ismnc  := .Params.is_mnc | default false }}
   {{- $gender := .Params.gender_restriction | default "none" }}
   <li class="job-card"
       data-role="{{ $role }}"
       data-locs="{{ delimit $locs2 "|" }}"
       data-day="{{ $day }}"
-      data-cat="{{ $cat }}">
+      data-cat="{{ $cat }}"
+      data-type="{{ if $isIntern }}internship{{ else }}job{{ end }}">
     <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
     <div class="job-meta">
       {{- with .Params.company }}<span>🏢 {{ . }}</span>{{- end }}
@@ -129,6 +139,7 @@
       {{- with .Params.experience }}<span>⏱ {{ . }}</span>{{- end }}
     </div>
     <div class="job-badges">
+      {{- if $isIntern }}<span class="badge badge-intern">Internship</span>{{- end }}
       {{- if eq $cat "non-it" }}<span class="badge badge-nonit">Non-IT</span>{{- end }}
       {{- with $role }}<a class="badge badge-role" href="{{ "/roles/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
       {{- range $locs2 }}<a class="badge badge-loc" href="{{ "/locations/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{- end }}
@@ -159,11 +170,13 @@
   }
 
   const selCat  = document.getElementById('filter-cat');
+  const selType = document.getElementById('filter-type');
   const selRole = document.getElementById('filter-role');
   const selLoc  = document.getElementById('filter-loc');
   const selDay  = document.getElementById('filter-day');
 
   selCat.value  = getParam('cat');
+  selType.value = getParam('type');
   selRole.value = getParam('role');
   selLoc.value  = getParam('loc');
   selDay.value  = getParam('day');
@@ -171,11 +184,13 @@
   /* ── Apply filters ─────────────────────────────────────────────────────── */
   window.applyFilters = function () {
     const cat  = selCat.value;
+    const type = selType.value;
     const role = selRole.value;
     const loc  = selLoc.value;
     const day  = selDay.value;
 
     setParam('cat',  cat);
+    setParam('type', type);
     setParam('role', role);
     setParam('loc',  loc);
     setParam('day',  day);
@@ -185,6 +200,7 @@
     cards.forEach(c => {
       const ok =
         (!cat  || c.dataset.cat  === cat) &&
+        (!type || c.dataset.type === type) &&
         (!role || c.dataset.role === role) &&
         (!loc  || c.dataset.locs.split('|').includes(loc)) &&
         (!day  || c.dataset.day  === day);
@@ -192,7 +208,7 @@
       if (ok) visible++;
     });
     const total = cards.length;
-    const active = cat || role || loc || day;
+    const active = cat || type || role || loc || day;
     document.getElementById('filter-count').textContent =
       active ? visible + ' of ' + total + ' jobs' : '';
     document.getElementById('no-results').style.display =
@@ -210,7 +226,7 @@
   };
 
   window.resetFilters = function () {
-    [selCat, selRole, selLoc, selDay].forEach(s => s.value = '');
+    [selCat, selType, selRole, selLoc, selDay].forEach(s => s.value = '');
     history.replaceState(null, '', window.location.pathname);
     applyFilters();
   };

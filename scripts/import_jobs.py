@@ -105,6 +105,7 @@ def render_frontmatter(job: dict, slug: str, post_date: str) -> str:
         f'area: {json.dumps(job.get("area", "Other"))}',
         "",
         f'category: {json.dumps(job.get("category", "it"))}',
+        f'job_type: {json.dumps(job.get("job_type", ""))}',  # "internship" marks an internship; blank = decided from the title
         f'role_category: {json.dumps(job.get("role_category", ""))}',
         f'qualification: {json.dumps(job.get("qualification", "Not mentioned by the employer"))}',
         f'experience: {json.dumps(job.get("experience", "Not mentioned by the employer"))}',

@@ -1,0 +1,7 @@
+{{- /* True when the job is an internship: front matter job_type is "internship", or the title says intern / interns / internship. Used as: partial "is-internship.html" . */ -}}
+{{- $isIntern := false -}}
+{{- $jobType := lower (string (.Params.job_type | default "")) -}}
+{{- if or (eq $jobType "internship") (findRE `(?i)\bintern(ship)?s?\b` .Title 1) -}}
+  {{- $isIntern = true -}}
+{{- end -}}
+{{- return $isIntern -}}
