@@ -36,6 +36,10 @@ def main():
             sys.exit(0)
         path = os.path.join(args.telegram_dir, files[-1])
 
+    if not os.path.isfile(path):
+        print(f"[send_telegram_digest] No digest file {os.path.basename(path)} — skipping.")
+        sys.exit(0)
+
     with open(path, encoding="utf-8") as f:
         text = f.read().strip()
 

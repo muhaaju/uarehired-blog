@@ -1,9 +1,9 @@
 name: Daily publish
 
 on:
-  schedule:
-    - cron: "0 2 * * *"   # 08:00 IST = 02:30 UTC; cron has no half-minutes, 02:00 is close enough
-  workflow_dispatch:        # manual trigger from Actions UI
+  # No GitHub "schedule:" on purpose. GitHub's own cron ran hours late (and sometimes not at all),
+  # so cron-job.org starts this at 08:00 IST by calling the workflow_dispatch API.
+  workflow_dispatch:        # cron-job.org and the Actions "Run workflow" button
 
 permissions:
   contents: write
@@ -57,18 +57,26 @@ jobs:
         run: python scripts/make_telegram_digest.py content/jobs/ telegram/
 
       - name: Commit changes
+        id: commit
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add content/ docs/ telegram/
           # data/ only exists once an inbox file has been added; naming a missing folder makes git add fail
           if [ -d data ]; then git add data/; fi
+          # Remember which digest file is new or changed in this run, so only that one is sent below
+          NEW_DIGEST=$(git diff --cached --name-only --diff-filter=AM -- telegram/ | tail -n 1)
           git diff --cached --quiet || git commit -m "chore: daily publish $(date -u +%Y-%m-%d) [skip ci]"
           git push
+          echo "digest_file=$NEW_DIGEST" >> "$GITHUB_OUTPUT"
 
+      # Runs only when this run made a new or changed digest file. The script itself skips quietly
+      # (exit 0) when the two Telegram secrets are not set in this repo.
+      # (The old "if:" read env vars set on the step itself, which an "if:" cannot see, so it never ran.)
       - name: Send Telegram digest (optional)
-        if: ${{ env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != '' }}
+        if: steps.commit.outputs.digest_file != ''
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/send_telegram_digest.py telegram/
+          DIGEST_FILE:        ${{ steps.commit.outputs.digest_file }}
+        run: python scripts/send_telegram_digest.py telegram/ --date "$(basename "$DIGEST_FILE" .txt)"
