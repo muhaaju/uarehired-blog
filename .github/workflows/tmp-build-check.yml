@@ -21,5 +21,6 @@ jobs:
           echo "job cards:        $(grep -oE 'data-type="?job' /tmp/out/index.html | wc -l)"
           echo "filter select:    $(grep -oE 'id="?filter-type' /tmp/out/index.html | wc -l)"
           echo "intern badges:    $(grep -oE 'badge-intern[^>]*>Internship' /tmp/out/index.html | wc -l)"
-          echo "job page badge:   $(grep -l 'badge-intern' -r /tmp/out/jobs 2>/dev/null | wc -l) page(s)"
-          echo "day page badge:   $(grep -l 'badge-intern' -r /tmp/out/days 2>/dev/null | wc -l) page(s)"
+          echo "job pages with the badge: $(grep -rlE 'badge-intern[^>]*>Internship' /tmp/out/jobs | wc -l)"
+          echo "day pages with the badge: $(grep -rlE 'badge-intern[^>]*>Internship' /tmp/out/days | wc -l)"
+          echo "pages broken (empty main): $(grep -L 'class=\"?post' /tmp/out/jobs/*/index.html 2>/dev/null | wc -l)"
