@@ -41,3 +41,12 @@ jobs:
             fi
           done
           echo "AdSense script checks passed"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The inbox import accepts the bot's records and skips bad ones
+        run: |
+          pip install python-frontmatter pyyaml
+          python scripts/test_import_jobs.py

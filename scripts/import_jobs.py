@@ -25,8 +25,12 @@ Input format (array of objects):
   "tags": ["Kerala", "Cloud", "Fresher"],
   "locations": ["Kerala", "Thiruvananthapuram"],
   "roles": ["Cloud"],
-  "is_mnc": false
+  "is_mnc": false,
+  "slug": "2026-12-12-junior-devops-engineer-reizend"   (optional: the page name; made from the company and title if left out)
 }
+
+Only title, company, location, role_category and apply_url are needed. Qualification and experience fall back to
+"Not mentioned by the employer". A record that cannot pass validate_jobs.py is skipped and listed in the report.
 
 Usage:
     python scripts/import_jobs.py data/inbox/jobs_2026-12-13.json [...]
@@ -55,9 +59,24 @@ _TAIL_PATTERNS = [
 ]
 _TAIL_RE = re.compile("|".join(_TAIL_PATTERNS), re.IGNORECASE)
 
+# The same pattern validate_jobs.py rejects. A title that still has one of these after clean_title()
+# would fail the whole build, so it is cut here instead.
+_VALIDATE_TAIL_RE = re.compile(
+    r"([-|–]\s*Naukri\.com|[-|–]\s*LinkedIn|\d[\d\s\-–]+years?\s*of\s+experience"
+    r"|\|\|\s*(freshers?|recent\s+passouts?))",
+    re.IGNORECASE,
+)
+
+# validate_jobs.py needs these non-empty. (qualification and experience have defaults, so they are not listed.)
+REQUIRED_TO_IMPORT = ("location", "role_category", "apply_url")
+
+# An optional "slug" in the inbox record sets the page name. The Telegram bot uses it so that the link it posts
+# matches the page this script writes.
+_SLUG_OK = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
+
 GENERIC_COMPANIES = {"via linkedin/naukri", "via linkedin", "via naukri", "via indeed"}
 
-VALID_CATEGORIES         = {"it", "non-it"}
+VALID_CATEGORIES        = {"it", "non-it"}
 VALID_GENDER_RESTRICTION = {"none", "male", "female"}
 VALID_AREAS              = {"Technopark", "Infopark", "Cyberpark", "SmartCity", "Remote", "Other"}
 
@@ -161,8 +180,19 @@ def import_file(path: str, report: list) -> int:
             continue
 
         job["title"] = clean_title(job["title"], job["company"])
+        job["title"] = _VALIDATE_TAIL_RE.sub("", job["title"]).strip(" -|–")
+        if not job["title"]:
+            report.append(f"SKIP (title empty after cleaning): {job.get('company', '?')}")
+            continue
+        missing = [f for f in REQUIRED_TO_IMPORT if not str(job.get(f) or "").strip()]
+        if missing:
+            # Skipping one bad record is better than failing the whole day's build.
+            report.append(f"SKIP (missing {', '.join(missing)}): {job['title']} — {job['company']}")
+            continue
         post_date = job.get("posted_date") or date.today().isoformat()
-        slug = make_slug(job, post_date)
+        slug = str(job.get("slug") or "").strip()
+        if not _SLUG_OK.match(slug):
+            slug = make_slug(job, post_date)
         dest = os.path.join(CONTENT_DIR, f"{slug}.md")
 
         if os.path.exists(dest):

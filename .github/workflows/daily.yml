@@ -4,6 +4,15 @@ on:
   # No GitHub "schedule:" on purpose. GitHub's own cron ran hours late (and sometimes not at all),
   # so cron-job.org starts this at 08:00 IST by calling the workflow_dispatch API.
   workflow_dispatch:        # cron-job.org and the Actions "Run workflow" button
+  push:                     # the Telegram bot drops the day's jobs in data/inbox/, which publishes them at once
+    branches: [main]
+    paths:
+      - "data/inbox/*.json"
+
+# One publish at a time, so a bot push and the 08:00 run never commit docs/ over each other.
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,6 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: main            # a queued run starts from the latest main, not the commit that queued it
           submodules: recursive
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
