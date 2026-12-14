@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import tempfile
+from collections import defaultdict
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -110,10 +111,11 @@ def main() -> int:
         folder, _ = run_import([record(), record(slug="2026-12-14-other", job_id="other0000001",
                                                  title="Customer Support Engineer - Naukri.com")])
         errors: list[str] = []
-        ids: dict = {}
+        ids: dict = defaultdict(list)
         for n in sorted(os.listdir(folder)):
             if n.endswith(".md"):
                 validate_jobs.check_file(os.path.join(folder, n), errors, ids)
+        errors += [f"duplicate job_id {j}" for j, names in ids.items() if len(names) > 1]
         check(not errors, f"imported pages pass validate_jobs.py: {errors}")
     else:
         print("note: python-frontmatter not installed, validate_jobs.py check skipped")
