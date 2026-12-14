@@ -3,7 +3,14 @@ name: Deploy Hugo blog
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - "data/**"      # an inbox push is published by daily.yml, which imports the jobs first
   workflow_dispatch:
+
+# Shares its group with daily.yml so the two never commit docs/ at the same time.
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -15,6 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}   # a queued run builds the latest commit of the branch
           submodules: recursive
           fetch-depth: 0
 
