@@ -29,8 +29,8 @@ Input format (array of objects):
   "slug": "2026-12-12-junior-devops-engineer-reizend"   (optional: the page name; made from the company and title if left out)
 }
 
-Only title, company, location, role_category and apply_url are needed. Qualification and experience fall back to
-"Not mentioned by the employer". A record that cannot pass validate_jobs.py is skipped and listed in the report.
+Only title, company, location, role_category and apply_url are needed. Experience falls back to "Not mentioned by the employer";
+qualification falls back to "Check the employer's posting" until fill_qualification.py reads the posting. A record that cannot pass validate_jobs.py is skipped and listed in the report.
 
 Usage:
     python scripts/import_jobs.py data/inbox/jobs_2026-12-13.json [...]
@@ -66,6 +66,9 @@ _VALIDATE_TAIL_RE = re.compile(
     r"|\|\|\s*(freshers?|recent\s+passouts?))",
     re.IGNORECASE,
 )
+
+# Shown until scripts/fill_qualification.py reads the posting (or the record carries one): we do not know, so we do not say the employer left it out.
+UNKNOWN_QUALIFICATION = "Check the employer's posting"
 
 # validate_jobs.py needs these non-empty. (qualification and experience have defaults, so they are not listed.)
 REQUIRED_TO_IMPORT = ("location", "role_category", "apply_url")
@@ -126,7 +129,7 @@ def render_frontmatter(job: dict, slug: str, post_date: str) -> str:
         f'category: {json.dumps(job.get("category", "it"))}',
         f'job_type: {json.dumps(job.get("job_type", ""))}',  # "internship" marks an internship; blank = decided from the title
         f'role_category: {json.dumps(job.get("role_category", ""))}',
-        f'qualification: {json.dumps(job.get("qualification", "Not mentioned by the employer"))}',
+        f'qualification: {json.dumps(job.get("qualification") or UNKNOWN_QUALIFICATION, ensure_ascii=False)}',
         f'experience: {json.dumps(job.get("experience", "Not mentioned by the employer"))}',
         f'gender_restriction: {json.dumps(job.get("gender_restriction", "none"))}',
         "",
@@ -156,7 +159,7 @@ def render_frontmatter(job: dict, slug: str, post_date: str) -> str:
         f'**Company:** {job["company"]}',
         f'**Location:** {job.get("location", "")}',
         f'**Role:** {job.get("role_category", "")}',
-        f'**Qualification:** {job.get("qualification", "Not mentioned by the employer")}',
+        f'**Qualification:** {job.get("qualification") or UNKNOWN_QUALIFICATION}',
         f'**Experience:** {job.get("experience", "Not mentioned by the employer")}',
         f'**Salary:** {job.get("salary_text") or "Not mentioned by the employer"}',
     ]

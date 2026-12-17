@@ -71,7 +71,7 @@ def main() -> int:
     check(os.path.exists(os.path.join(folder, name)), "page uses the slug from the record")
     text = read(folder, name) if os.path.exists(os.path.join(folder, name)) else ""
     check('job_id: "abc123def456"' in text, "job_id from the record is kept")
-    check('qualification: "Not mentioned by the employer"' in text, "qualification falls back to the default")
+    check('qualification: "Check the employer\'s posting"' in text, "qualification falls back to the do-not-know default, not to a claim about the employer")
     folder_t, _ = run_import([record(slug="2026-12-14-tail", job_id="tail00000001",
                                      title="Customer Support Engineer - Naukri.com")])
     check('title: "Customer Support Engineer"' in read(folder_t, "2026-12-14-tail.md"),
