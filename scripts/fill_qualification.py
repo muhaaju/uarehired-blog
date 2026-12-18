@@ -3,7 +3,7 @@
 
 The Telegram bot does not send a qualification. Until this script, the blog printed "Not mentioned by the
 employer" for every bot job, even when the posting named a degree. This script reads the job's own page
-(Technopark only) and writes what it states:
+(Technopark and Infopark) and writes what it states:
 
   found a degree      -> that label, for example "B.Tech / BE / BCA"
   read the page, none -> "Not mentioned by the employer" (we did read it)
@@ -27,15 +27,15 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qualification import listing_text, qualification_from_text  # noqa: E402
+from qualification import infopark_job_text, listing_text, qualification_from_text  # noqa: E402
 
 UNKNOWN = "Check the employer's posting"
 NOT_STATED = "Not mentioned by the employer"
-# Technopark only. An Infopark job page also lists other jobs, and their degrees ended up on the wrong job
-# (a DevOps role got "MBA"). Add Infopark back only once the reader can isolate the job's own description.
-FETCH_HOSTS = ("technopark.in",)
+# Each site has its own reader that returns only the job's own description. Never the whole page: an Infopark
+# page carries filter menus and other jobs, and their degrees once landed on the wrong job (a DevOps role got "MBA").
+FETCH_HOSTS = ("technopark.in", "infopark.in")
 MAX_FETCHES = 40
-MIN_TEXT = 200  # shorter than this and the page is probably not the posting
+MIN_TEXT = 80  # shorter than this and it is probably not the posting
 
 _FM_QUAL = re.compile(r'^qualification: "(?P<v>(?:[^"\\]|\\.)*)"\s*$', re.M)
 _BODY_QUAL = re.compile(r"^\*\*Qualification:\*\* .*$", re.M)
@@ -52,6 +52,11 @@ def fetch_html(url: str) -> str:
 def _fetchable(url: str) -> bool:
     host = (urlparse(url).hostname or "").lower()
     return any(host == h or host.endswith("." + h) for h in FETCH_HOSTS)
+
+
+def _description(url: str, page_html: str) -> str:
+    host = (urlparse(url).hostname or "").lower()
+    return infopark_job_text(page_html) if host.endswith("infopark.in") else listing_text(page_html)
 
 
 def _set(text: str, label: str) -> str:
@@ -81,7 +86,7 @@ def fill(content_dir: Path, today: dt.date, days: int = 4, fetch=fetch_html, max
         if url and _fetchable(url.group(1)) and report["fetches"] < max_fetches:
             report["fetches"] += 1
             try:
-                body = listing_text(fetch(url.group(1)))
+                body = _description(url.group(1), fetch(url.group(1)))
                 if len(body) >= MIN_TEXT:
                     new = qualification_from_text(body) or NOT_STATED
             except Exception as e:  # noqa: BLE001  a bad page must not stop the publish

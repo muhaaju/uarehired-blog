@@ -78,15 +78,64 @@ def _plain(fragment: str) -> str:
 
 
 def listing_text(page_html: str) -> str:
-    """Plain text of a job page. Uses Technopark's data-page JSON when it is there, else the visible text."""
+    """Technopark job page: the job's own description from its data-page JSON, or "" if that is not there.
+
+    There is deliberately no fallback to the whole page's text: a page can carry other jobs, filter menus and
+    menus whose words (MBA, B.Tech, ...) belong to no job.
+    """
     m = re.search(r'data-page="([^"]*)"', page_html or "")
-    if m:
-        try:
-            listing = json.loads(htmllib.unescape(m.group(1)))["props"]["jobListing"]
-            body = " ".join(str(listing.get(k) or "") for k in ("job_description_content", "preferred_skills_content"))
-            text = _plain(body)
-            if text:
-                return text
-        except (ValueError, KeyError, TypeError):
-            pass
-    return _plain(page_html)
+    if not m:
+        return ""
+    try:
+        listing = json.loads(htmllib.unescape(m.group(1)))["props"]["jobListing"]
+        body = " ".join(str(listing.get(k) or "") for k in ("job_description_content", "preferred_skills_content"))
+        return _plain(body)
+    except (ValueError, KeyError, TypeError):
+        return ""
+
+
+class _JobDescription(HTMLParser):
+    """Collects the text of every visible <div class="job-description"> (Infopark job page)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[list[str]] = []
+        self._depth = 0          # div nesting inside the block being read; 0 = not reading
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "div":
+            classes = (dict(attrs).get("class") or "").split()
+            if self._depth:
+                self._depth += 1
+            elif "job-description" in classes and "d-none" not in classes:
+                self._depth = 1
+                self.blocks.append([])
+        if self._depth and tag in ("script", "style", "noscript"):
+            self._skip += 1
+        elif self._depth and tag in ("br", "p", "li", "div", "h1", "h2", "h3", "h4", "tr"):
+            self.blocks[-1].append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript") and self._skip:
+            self._skip -= 1
+        if tag == "div" and self._depth:
+            self._depth -= 1
+
+    def handle_data(self, data):
+        if self._depth and not self._skip:
+            self.blocks[-1].append(data)
+
+
+def infopark_job_text(page_html: str) -> str:
+    """Infopark job page: the text of the job's own description block, or "" if it cannot be told apart.
+
+    The page also carries a hidden copy of the description (d-none), filter menus and sometimes other jobs.
+    Only exactly one visible div.job-description counts; zero or several means we cannot tell which is this
+    job's, so the answer is "" and the caller says "check the posting" instead of guessing.
+    """
+    p = _JobDescription()
+    p.feed(page_html or "")
+    texts = [re.sub(r"\s+", " ", "".join(b)).strip() for b in p.blocks]
+    texts = [t for t in texts if t]
+    return texts[0] if len(texts) == 1 else ""

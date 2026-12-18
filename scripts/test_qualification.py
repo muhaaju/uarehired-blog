@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fill_qualification as fq  # noqa: E402
-from qualification import listing_text, qualification_from_text as q  # noqa: E402
+from qualification import infopark_job_text, listing_text, qualification_from_text as q  # noqa: E402
 
 failures: list[str] = []
 
@@ -37,7 +37,17 @@ tp = ('<html><body><div id="app" data-page="' +
       '"></div></body></html>')
 check(listing_text(tp).startswith("Bachelor's degree in any discipline"), "Technopark data-page text is read")
 check(q(listing_text(tp)) == "Any Degree", "Technopark page gives Any Degree")
-check("hidden" not in listing_text("<html><script>var hidden=1</script><p>Visible text</p></html>"), "scripts are skipped")
+check(listing_text("<html><p>Whole page text with MBA in a menu</p></html>") == "", "no data-page means no text: the whole page is never used")
+
+NOISE = '<div class="modal-body"><label class="form-check-label">B-Tech graduates or MBA in Marketing</label></div>'
+GOOD = ('<html><body>' + NOISE + '<div class="border-box apply-box"><div class="job-description"><p><strong>Education</strong></p>'
+        '<p>UG: Any Graduate</p><ul><li>Linux basics</li></ul></div>'
+        '<div class="job-description d-none">&lt;p&gt;hidden copy: MBA&lt;/p&gt;</div></div></body></html>')
+check(infopark_job_text(GOOD) == "Education UG: Any Graduate Linux basics", f"Infopark: only the visible description is read: {infopark_job_text(GOOD)!r}")
+check(q(infopark_job_text(GOOD)) == "Any Degree", "Infopark page gives Any Degree, not the MBA from the menu")
+check(infopark_job_text("<html>" + NOISE + "</html>") == "", "Infopark page with no description block reads as nothing")
+TWO = GOOD.replace("</body>", '<div class="job-description"><p>Another job needs an MBA</p></div></body>')
+check(infopark_job_text(TWO) == "", "two visible descriptions: cannot tell which is this job's, so nothing")
 
 # --- the fill step ---
 TODAY = dt.date(2026, 12, 17)
@@ -62,13 +72,21 @@ pages = {
     "a-found.md": page("a", NS, "2026-12-17", "https://technopark.in/job-details/1?job=A"),
     "b-none.md": page("b", NS, "2026-12-16", "https://technopark.in/job-details/7?job=B"),
     "g-infopark.md": page("g", NS, "2026-12-17", "https://infopark.in/jobs/co/g"),
+    "h-infopark-ok.md": page("h", UK, "2026-12-17", "https://infopark.in/jobs/co/h"),
+    "i-infopark-two.md": page("i", UK, "2026-12-17", "https://infopark.in/jobs/co/i"),
     "c-news.md": page("c", NS, "2026-12-17", "https://news.google.com/articles/xyz"),
     "d-old.md": page("d", NS, "2026-12-10", "https://technopark.in/job-details/4?job=D"),
     "e-real.md": page("e", "B.Tech / BCA", "2026-12-17", "https://technopark.in/job-details/5?job=E"),
     "f-broken.md": page("f", UK, "2026-12-17", "https://technopark.in/job-details/6?job=F"),
 }
-html = {"/1": "<p>" + LONG + " Requirements: B.Tech or BCA or MCA graduates.</p>", "/4": "<p>" + LONG + " MBA</p>",
-        "/7": "<p>" + LONG + "</p>", "/g": "<p>" + LONG + " MBA</p>"}
+def tp(text: str) -> str:  # a Technopark page: description inside the data-page JSON
+    data = json.dumps({"props": {"jobListing": {"job_description_content": "<p>" + text + "</p>"}}})
+    return '<div id="app" data-page="' + data.replace('"', "&quot;") + '"></div>'
+
+
+html = {"/1": tp(LONG + " Requirements: B.Tech or BCA or MCA graduates."), "/4": tp(LONG + " MBA"), "/7": tp(LONG),
+        "/g": NOISE + "<p>" + LONG + " MBA</p>",  # Infopark page without a description block: not readable
+        "/h": GOOD.replace("Linux basics", "Linux basics. " + LONG), "/i": TWO}
 
 
 def fetch(url):
@@ -89,9 +107,11 @@ check(f'qualification: "{UK}"' in text("c-news.md") and f"**Qualification:** {UK
       "a page we cannot read becomes 'check the posting', not a claim about the employer")
 check(f'qualification: "{NS}"' in text("d-old.md"), "pages older than the window are never touched")
 check('qualification: "B.Tech / BCA"' in text("e-real.md"), "a real qualification is never overwritten")
-check(f'qualification: "{UK}"' in text("g-infopark.md"), "Infopark pages are not read: they list other jobs, so never guess from them")
+check(f'qualification: "{UK}"' in text("g-infopark.md"), "an Infopark page with no description block stays 'check the posting', never a guess from the menus")
+check('qualification: "Any Degree"' in text("h-infopark-ok.md"), "an Infopark job's own Education section is read")
+check(f'qualification: "{UK}"' in text("i-infopark-two.md"), "an Infopark page with two visible descriptions is not guessed from")
 check(f'qualification: "{UK}"' in text("f-broken.md"), "a fetch error leaves the page unchanged and does not raise")
-check(rep["filled"] == 1 and rep["fetches"] == 3, f"report counts are right: {rep}")
+check(rep["filled"] == 2 and rep["fetches"] == 6, f"report counts are right: {rep}")
 
 # idempotent, and the fetch limit leaves the rest for the next run
 _, rep2 = run(pages, fetch, max_fetches=1)
