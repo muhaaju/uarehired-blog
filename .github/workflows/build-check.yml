@@ -50,3 +50,6 @@ jobs:
         run: |
           pip install python-frontmatter pyyaml
           python scripts/test_import_jobs.py
+
+      - name: The qualification is read from the posting, never guessed
+        run: python scripts/test_qualification.py

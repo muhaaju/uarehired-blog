@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python deps
-        run: pip install python-frontmatter pyyaml
+        run: pip install python-frontmatter pyyaml requests
 
       - name: Run import (data/inbox/*.json → content/jobs/)
         run: |
@@ -50,6 +50,10 @@ jobs:
           else
             echo "No inbox files — skipping import."
           fi
+
+      - name: Fill qualification from the job pages (Technopark and Infopark)
+        continue-on-error: true   # a slow or changed job page must never stop the publish
+        run: python scripts/fill_qualification.py content/jobs/
 
       - name: Validate jobs
         run: python scripts/validate_jobs.py content/jobs/
