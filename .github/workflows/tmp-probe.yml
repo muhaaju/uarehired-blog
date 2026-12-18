@@ -1,0 +1,50 @@
+name: tmp probe infopark
+on:
+  push:
+    branches: [tmp-probe-infopark]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4 requests
+      - name: Probe Infopark job pages (prints structure only)
+        run: |
+          python - <<'PY'
+          import re, requests
+          from bs4 import BeautifulSoup
+          urls = ["https://infopark.in/jobs/saints-masters/security-engineer-trainee",
+                  "https://infopark.in/jobs/saints-masters/devops-engineer-68"]
+          H = {"User-Agent": "Mozilla/5.0 (compatible; uarehired-blog)"}
+          for u in urls:
+              r = requests.get(u, headers=H, timeout=20)
+              print("=====", u, r.status_code, len(r.text))
+              soup = BeautifulSoup(r.text, "html.parser")
+              for needle in ("Education", "B-Tech graduates or MBA", "Required Skills"):
+                  hits = soup.find_all(string=re.compile(re.escape(needle)))
+                  print(f"-- '{needle}': {len(hits)} text node(s)")
+                  for h in hits[:3]:
+                      chain = []
+                      el = h.parent
+                      for _ in range(7):
+                          if el is None or el.name in ("[document]",): break
+                          chain.append(el.name + ("." + ".".join(el.get("class", [])) if el.get("class") else "") + (("#" + el["id"]) if el.get("id") else ""))
+                          el = el.parent
+                      print("   chain:", " < ".join(chain))
+                      print("   text :", re.sub(r"\s+", " ", h.strip())[:120])
+              # main description container guess: the element holding 'Key Responsibilities' or 'Job Summary'
+              for needle in ("Job Summary", "Key Responsibilities", "Role Summary", "Job Description"):
+                  h = soup.find(string=re.compile(needle))
+                  if h:
+                      el = h.parent
+                      for _ in range(3):
+                          if el.parent is not None and el.parent.name not in ("body", "html"): el = el.parent
+                      print(f"-- container around '{needle}':", el.name, el.get("class"), "text len", len(el.get_text(" ", strip=True)))
+                      print("   lines:", [re.sub(r"\s+", " ", t)[:70] for t in el.get_text("\n", strip=True).split("\n")][:40])
+                      break
+          PY
