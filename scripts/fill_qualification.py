@@ -3,7 +3,7 @@
 
 The Telegram bot does not send a qualification. Until this script, the blog printed "Not mentioned by the
 employer" for every bot job, even when the posting named a degree. This script reads the job's own page
-(Technopark and Infopark only) and writes what it states:
+(Technopark only) and writes what it states:
 
   found a degree      -> that label, for example "B.Tech / BE / BCA"
   read the page, none -> "Not mentioned by the employer" (we did read it)
@@ -31,7 +31,9 @@ from qualification import listing_text, qualification_from_text  # noqa: E402
 
 UNKNOWN = "Check the employer's posting"
 NOT_STATED = "Not mentioned by the employer"
-FETCH_HOSTS = ("technopark.in", "infopark.in")
+# Technopark only. An Infopark job page also lists other jobs, and their degrees ended up on the wrong job
+# (a DevOps role got "MBA"). Add Infopark back only once the reader can isolate the job's own description.
+FETCH_HOSTS = ("technopark.in",)
 MAX_FETCHES = 40
 MIN_TEXT = 200  # shorter than this and the page is probably not the posting
 

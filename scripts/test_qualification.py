@@ -60,14 +60,15 @@ def run(pages: dict[str, str], fetch, **kw):
 NS, UK = fq.NOT_STATED, fq.UNKNOWN
 pages = {
     "a-found.md": page("a", NS, "2026-12-17", "https://technopark.in/job-details/1?job=A"),
-    "b-none.md": page("b", NS, "2026-12-16", "https://infopark.in/jobs/co/b"),
+    "b-none.md": page("b", NS, "2026-12-16", "https://technopark.in/job-details/7?job=B"),
+    "g-infopark.md": page("g", NS, "2026-12-17", "https://infopark.in/jobs/co/g"),
     "c-news.md": page("c", NS, "2026-12-17", "https://news.google.com/articles/xyz"),
     "d-old.md": page("d", NS, "2026-12-10", "https://technopark.in/job-details/4?job=D"),
     "e-real.md": page("e", "B.Tech / BCA", "2026-12-17", "https://technopark.in/job-details/5?job=E"),
     "f-broken.md": page("f", UK, "2026-12-17", "https://technopark.in/job-details/6?job=F"),
 }
 html = {"/1": "<p>" + LONG + " Requirements: B.Tech or BCA or MCA graduates.</p>", "/4": "<p>" + LONG + " MBA</p>",
-        "/b": "<p>" + LONG + "</p>"}
+        "/7": "<p>" + LONG + "</p>", "/g": "<p>" + LONG + " MBA</p>"}
 
 
 def fetch(url):
@@ -88,6 +89,7 @@ check(f'qualification: "{UK}"' in text("c-news.md") and f"**Qualification:** {UK
       "a page we cannot read becomes 'check the posting', not a claim about the employer")
 check(f'qualification: "{NS}"' in text("d-old.md"), "pages older than the window are never touched")
 check('qualification: "B.Tech / BCA"' in text("e-real.md"), "a real qualification is never overwritten")
+check(f'qualification: "{UK}"' in text("g-infopark.md"), "Infopark pages are not read: they list other jobs, so never guess from them")
 check(f'qualification: "{UK}"' in text("f-broken.md"), "a fetch error leaves the page unchanged and does not raise")
 check(rep["filled"] == 1 and rep["fetches"] == 3, f"report counts are right: {rep}")
 

@@ -51,7 +51,7 @@ jobs:
             echo "No inbox files — skipping import."
           fi
 
-      - name: Fill qualification from the job pages (Technopark and Infopark)
+      - name: Fill qualification from the job pages (Technopark)
         continue-on-error: true   # a slow or changed job page must never stop the publish
         run: python scripts/fill_qualification.py content/jobs/
 

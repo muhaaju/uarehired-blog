@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "Software Dev"
-qualification: "Degree"
+qualification: "Check the employer's posting"
 experience: "1+ years"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Software Engineer role at Empress InfoTech in Kochi requiring 1+ years of experi
 **Company:** Empress InfoTech
 **Location:** Infopark, Kochi, Kerala
 **Role:** Software Dev
-**Qualification:** Degree
+**Qualification:** Check the employer's posting
 **Experience:** 1+ years
 **Salary:** Not mentioned by the employer
