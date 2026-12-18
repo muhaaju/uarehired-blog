@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "IT Support"
-qualification: "Check the employer's posting"
+qualification: "Not mentioned by the employer"
 experience: "1+ years"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Technical Support Engineer role at Empress InfoTech in Infopark Kochi requiring 
 **Company:** Empress InfoTech
 **Location:** Infopark, Kochi, Kerala
 **Role:** IT Support
-**Qualification:** Check the employer's posting
+**Qualification:** Not mentioned by the employer
 **Experience:** 1+ years
 **Salary:** Not mentioned by the employer

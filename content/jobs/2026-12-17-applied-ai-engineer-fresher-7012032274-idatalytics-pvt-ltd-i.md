@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Check the employer's posting"
+qualification: "Not mentioned by the employer"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Fresher role at iDatalytics Pvt. Ltd. — Infopark, Kochi, Kerala.
 **Company:** iDatalytics Pvt. Ltd.
 **Location:** Infopark, Kochi, Kerala
 **Role:** Other IT
-**Qualification:** Check the employer's posting
+**Qualification:** Not mentioned by the employer
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer
