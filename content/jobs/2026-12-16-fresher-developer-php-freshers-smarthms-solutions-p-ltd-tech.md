@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Not mentioned by the employer"
+qualification: "Bachelor's degree"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Fresher role at SMARTHMS & SOLUTIONS (P) Ltd (Technopark) — Technopark, Thiruv
 **Company:** SMARTHMS & SOLUTIONS (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Other IT
-**Qualification:** Not mentioned by the employer
+**Qualification:** Bachelor's degree
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

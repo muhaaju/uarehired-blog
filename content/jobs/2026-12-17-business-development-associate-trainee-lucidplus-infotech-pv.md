@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "Business Analyst"
-qualification: "Not mentioned by the employer"
+qualification: "Degree"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Business Development Associate Trainee role at LucidPlus Infotech in Thrissur we
 **Company:** LucidPlus Infotech Pvt Ltd
 **Location:** Infopark, Kochi, Kerala
 **Role:** Business Analyst
-**Qualification:** Not mentioned by the employer
+**Qualification:** Degree
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

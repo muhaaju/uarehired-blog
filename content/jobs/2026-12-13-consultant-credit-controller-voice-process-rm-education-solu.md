@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Not mentioned by the employer"
+qualification: "Check the employer's posting"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Fresher role at RM Education Solutions India (P) Ltd (Technopark) — Technopark
 **Company:** RM Education Solutions India (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Other IT
-**Qualification:** Not mentioned by the employer
+**Qualification:** Check the employer's posting
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

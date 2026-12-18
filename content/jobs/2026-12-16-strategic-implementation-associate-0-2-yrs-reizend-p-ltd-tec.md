@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Business Analyst"
-qualification: "Not mentioned by the employer"
+qualification: "Degree"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Strategic Implementation Associate at REIZEND, Technopark Trivandrum open to fre
 **Company:** REIZEND (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Business Analyst
-**Qualification:** Not mentioned by the employer
+**Qualification:** Degree
 **Experience:** Fresher
 **Salary:** 7-14 LPA

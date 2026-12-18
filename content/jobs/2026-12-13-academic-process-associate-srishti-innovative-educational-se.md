@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Not mentioned by the employer"
+qualification: "Any Degree"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Academic Process Associate role at Srishti Innovative Technopark open to any gra
 **Company:** Srishti Innovative Educational Services (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Other IT
-**Qualification:** Not mentioned by the employer
+**Qualification:** Any Degree
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

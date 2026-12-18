@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "QA/Testing"
-qualification: "Not mentioned by the employer"
+qualification: "Check the employer's posting"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ QA Engineer role at EDIFY DATASCIENCE Technopark requiring 6 months to 1 year of
 **Company:** EDIFY DATASCIENCE (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** QA/Testing
-**Qualification:** Not mentioned by the employer
+**Qualification:** Check the employer's posting
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

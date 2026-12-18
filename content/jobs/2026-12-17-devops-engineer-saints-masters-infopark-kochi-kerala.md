@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "DevOps"
-qualification: "Not mentioned by the employer"
+qualification: "MBA"
 experience: "1+ years"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ DevOps Engineer role at Saints & Masters in Kochi requiring 1-2 years of experie
 **Company:** Saints & Masters
 **Location:** Infopark, Kochi, Kerala
 **Role:** DevOps
-**Qualification:** Not mentioned by the employer
+**Qualification:** MBA
 **Experience:** 1+ years
 **Salary:** Not mentioned by the employer

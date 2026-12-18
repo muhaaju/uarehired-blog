@@ -12,7 +12,7 @@ area: "Other"
 category: "it"
 job_type: ""
 role_category: "System Admin"
-qualification: "Not mentioned by the employer"
+qualification: "Check the employer's posting"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ IT Systems Administrator at Xpress Labels in Kochi for managing local infrastruc
 **Company:** Xpress Labels Private Limited
 **Location:** KL, India
 **Role:** System Admin
-**Qualification:** Not mentioned by the employer
+**Qualification:** Check the employer's posting
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

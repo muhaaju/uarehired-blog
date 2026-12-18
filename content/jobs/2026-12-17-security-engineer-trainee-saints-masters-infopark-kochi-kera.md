@@ -12,7 +12,7 @@ area: "Infopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Not mentioned by the employer"
+qualification: "Any Degree"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Fresher role at Saints & Masters — Infopark, Kochi, Kerala.
 **Company:** Saints & Masters
 **Location:** Infopark, Kochi, Kerala
 **Role:** Other IT
-**Qualification:** Not mentioned by the employer
+**Qualification:** Any Degree
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer

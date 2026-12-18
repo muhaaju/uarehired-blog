@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Other IT"
-qualification: "Not mentioned by the employer"
+qualification: "B.Tech / BE"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Fresher role at ARS Traffic & Transport Technology India (P) Ltd (Technopark) â€
 **Company:** ARS Traffic & Transport Technology India (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Other IT
-**Qualification:** Not mentioned by the employer
+**Qualification:** B.Tech / BE
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer
