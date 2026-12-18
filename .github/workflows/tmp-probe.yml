@@ -1,0 +1,19 @@
+name: tmp probe infopark 2
+on:
+  push:
+    branches: [tmp-probe-infopark-2]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the real fill step on a throwaway copy (nothing is committed)
+        run: |
+          python scripts/fill_qualification.py content/jobs/ --today 2026-12-18 --days 6
+          echo "---- qualification values on pages from 15-18 Dec after the run"
+          grep -H "^qualification:" $(grep -l '^posted_date: "2026-12-1[5-8]"' content/jobs/*.md) | sed 's#content/jobs/##' | cut -c1-150 | sort
