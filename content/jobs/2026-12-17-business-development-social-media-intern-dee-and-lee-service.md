@@ -12,7 +12,7 @@ area: "Infopark"
 category: "non-it"
 job_type: ""
 role_category: "Non-IT"
-qualification: "BBA / MBA"
+qualification: "Check the employer's posting"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Business Development & Social Media Intern role at Dee and Lee Services in Chert
 **Company:** Dee and Lee Services
 **Location:** Infopark, Kochi, Kerala
 **Role:** Non-IT
-**Qualification:** BBA / MBA
+**Qualification:** Check the employer's posting
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer
