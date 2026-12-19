@@ -670,16 +670,16 @@
 <h2 id="information-we-collect">Information we collect</h2>
 <p><strong>We do not collect</strong> names, email addresses, phone numbers, or payment information directly.</p>
 <p><strong>Server logs:</strong> GitHub Pages records standard access logs (IP address, browser, URL, timestamp) for security and abuse prevention. We do not control or access these logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&rsquo;s Privacy Statement</a>.</p>
-<p><strong>Cookies:</strong> This site currently sets no first-party cookies. If Google AdSense is enabled in the future, it will set advertising cookies (see below).</p>
-<h2 id="advertising-google-adsense--not-yet-active">Advertising (Google AdSense — not yet active)</h2>
-<p>We plan to apply for Google AdSense to cover hosting and operating costs. When AdSense is active:</p>
+<p><strong>Cookies:</strong> This site sets no first-party cookies. Google and its advertising partners set cookies when ads are shown (see below).</p>
+<h2 id="advertising-google-adsense">Advertising (Google AdSense)</h2>
+<p>This site uses Google AdSense to show ads and cover hosting and operating costs. Ads may not appear until Google has approved the site.</p>
 <ul>
-<li>Google will set cookies to serve personalised ads based on your interests.</li>
-<li>You can opt out at <a href="https://adssettings.google.com">adssettings.google.com</a>.</li>
-<li>A consent banner will be shown to visitors in regions requiring consent under applicable law.</li>
-<li>Our ads.txt file at the root domain declares authorised sellers.</li>
+<li>Google and its partners use cookies to serve ads, including ads based on your earlier visits to this and other websites. Read how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</li>
+<li>You can opt out of personalised advertising at <a href="https://adssettings.google.com">adssettings.google.com</a>, or visit <a href="https://www.aboutads.info">aboutads.info</a> to opt out of third-party vendors&rsquo; use of cookies for personalised advertising.</li>
+<li>Where the law requires consent, a consent message is shown to visitors before advertising cookies are set.</li>
+<li>Our ads.txt file at the root domain lists the sellers authorised to sell our ad space.</li>
 </ul>
-<p>Until AdSense is approved and activated, <strong>no advertising cookies are set</strong>.</p>
+<p>The privacy and legal pages (About, Contact, Privacy and Disclaimer) carry no ads.</p>
 <h2 id="analytics">Analytics</h2>
 <p>We do not currently use Google Analytics or any other analytics service.</p>
 <h2 id="external-links">External links</h2>
