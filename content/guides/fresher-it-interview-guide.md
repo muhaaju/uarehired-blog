@@ -1,8 +1,8 @@
 ---
-title: "What to Expect in a Fresher IT Interview: Rounds, Questions and Preparation"
+title: "Interview Preparation Guide for Freshers: Rounds, Questions and a Study Plan"
 date: 2026-12-19
 lastmod: 2026-12-19
-description: "A general guide to the usual stages of fresher IT hiring in India, what each round tests, how to prepare for it, and what to check before you accept an offer."
+description: "An interview preparation guide for freshers: the usual stages of fresher IT hiring in India, what each round tests, how to prepare for it, and what to check before you accept an offer."
 summary: "The usual rounds in a fresher IT hiring process, how to prepare for each, and what to check before accepting an offer."
 author: "uarehired"
 ShowToc: true

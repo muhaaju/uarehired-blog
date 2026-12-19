@@ -1,8 +1,8 @@
 ---
-title: "Fresher Resume Checklist for IT Jobs in Kerala"
+title: "Resume Creation Guide for Freshers: A Checklist for IT Jobs"
 date: 2026-12-19
 lastmod: 2026-12-19
-description: "A practical checklist for building a one-page fresher resume for IT jobs: what to include, how to describe projects, what to leave out, and how to avoid common formatting mistakes."
+description: "A resume creation guide for freshers: a practical checklist for building a one-page IT resume: what to include, how to describe projects, what to leave out, and how to avoid common formatting mistakes."
 summary: "What a good one-page fresher IT resume contains, with a simple template and a final checklist."
 author: "uarehired"
 ShowToc: true

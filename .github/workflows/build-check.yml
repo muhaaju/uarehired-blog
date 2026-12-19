@@ -36,7 +36,7 @@ jobs:
 
       - name: Guides are built, listed, carry the AdSense script and link only to pages that exist
         run: |
-          for page in apply-technopark-infopark-cyberpark spot-fake-job-offers fresher-resume-checklist fresher-it-interview-guide; do
+          for page in apply-technopark-infopark-cyberpark spot-fake-job-offers fresher-resume-checklist fresher-it-interview-guide startup-funding-kerala-guide freelancing-guide-kerala-freshers; do
             test -f "/tmp/site/guides/$page/index.html"
             grep -q "adsbygoogle.js?client=ca-pub-9278358468645809" "/tmp/site/guides/$page/index.html"
             grep -q "/guides/$page/" /tmp/site/guides/index.html
