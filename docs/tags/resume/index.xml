@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Resume on uarehired — IT Jobs for Kerala Freshers</title><link>https://uarehired.muhammedajas.com/tags/resume/</link><description>Recent content in Resume on uarehired — IT Jobs for Kerala Freshers</description><generator>Hugo</generator><language>en-IN</language><lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0530</lastBuildDate><atom:link href="https://uarehired.muhammedajas.com/tags/resume/index.xml" rel="self" type="application/rss+xml"/><item><title>Resume Creation Guide for Freshers: A Checklist for IT Jobs</title><link>https://uarehired.muhammedajas.com/guides/fresher-resume-checklist/</link><pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate><guid>https://uarehired.muhammedajas.com/guides/fresher-resume-checklist/</guid><description>A resume creation guide for freshers: a practical checklist for building a one-page IT resume: what to include, how to describe projects, what to leave out, and how to avoid common formatting mistakes.</description><content:encoded><![CDATA[<p>A recruiter who opens a fresher application usually has a few dozen others waiting, and a first look often lasts well under a minute. Your resume has one job: to make that first look easy and to give the reader a reason to call you. This checklist shows how to do it without exaggerating anything.</p>
+<h2 id="the-basics">The basics</h2>
+<ul>
+<li><strong>One page.</strong> You are a fresher. One page is enough, and a short, focused resume is easier to read than a long one.</li>
+<li><strong>PDF format.</strong> It keeps the layout the same on every device. Name the file clearly, for example <code>YourName_Software_Trainee.pdf</code>.</li>
+<li><strong>Simple layout.</strong> One column, standard fonts, clear headings, enough white space. Many companies use software to read resumes, and tables, text boxes, icons and heavy graphics can confuse it.</li>
+<li><strong>Same font and spacing throughout.</strong> Small inconsistencies make a resume look careless.</li>
+<li><strong>No spelling mistakes.</strong> Read it aloud, then ask a friend to read it too.</li>
+</ul>
+<h2 id="what-goes-on-it-in-order">What goes on it, in order</h2>
+<h3 id="1-header">1. Header</h3>
+<p>Your full name, phone number, a professional email address, your city, and links to your LinkedIn and GitHub profiles if they are in good shape. Check that every link opens.</p>
+<p>You usually do not need a photo, date of birth, religion, father&rsquo;s name or marital status on an IT resume. Add anything the employer specifically asks for in the application, and nothing else.</p>
+<h3 id="2-short-summary-optional-two-lines">2. Short summary (optional, two lines)</h3>
+<p>State who you are and what you want. For example: &ldquo;Final-year B.Tech Computer Science student with hands-on experience in Java and SQL, looking for a junior developer role.&rdquo; Avoid empty phrases such as &ldquo;hard-working team player seeking a challenging position&rdquo;.</p>
+<h3 id="3-skills">3. Skills</h3>
+<p>Group your skills so that they scan quickly: languages, web or app frameworks, databases, tools, operating systems. List only what you can talk about in an interview. Skip skill-level bars and star ratings, since they say nothing a reader can verify.</p>
+<h3 id="4-projects">4. Projects</h3>
+<p>For a fresher this is often the most important section. Give two to four projects, and for each one write:</p>
+<ul>
+<li>the <strong>name</strong> and a one-line description of what it does,</li>
+<li>the <strong>technologies</strong> you used,</li>
+<li><strong>your own part</strong>, if it was a team project,</li>
+<li>a <strong>result or detail</strong> that a reader can picture, such as what a user can do with it, how many records it handles, or a link to the code or a live demo.</li>
+</ul>
+<p>A weak bullet: &ldquo;Developed a library management system.&rdquo;</p>
+<p>A stronger bullet: &ldquo;Built a library management web app in Java and MySQL where students search books, reserve them and see due dates; wrote the database schema and the issue and return logic.&rdquo;</p>
+<p>Notice that the stronger one says what was built, with what, and what you did. You do not need numbers if you do not have honest ones, but never invent them.</p>
+<h3 id="5-internships-and-experience">5. Internships and experience</h3>
+<p>Include internships, freelance work, hackathons and open-source contributions. If you have no formal experience, say so by leaving the section out and letting your projects carry the page.</p>
+<h3 id="6-education">6. Education</h3>
+<p>Degree, college, university, year of passing and your CGPA or percentage. List the most recent first. If you have backlogs or a gap, do not hide them in the document, but be ready to explain them calmly in the interview. Honesty is checked later during document verification, and inconsistencies there can cancel an offer.</p>
+<h3 id="7-certifications-and-achievements">7. Certifications and achievements</h3>
+<p>Only things that are relevant and that you can talk about: a cloud or programming certificate you actually finished, a coding contest rank, a technical event you organised or won. Leave out the ones that fill space but have nothing to do with the job.</p>
+<h2 id="matching-the-resume-to-the-role">Matching the resume to the role</h2>
+<p>Read the job description and notice the words it repeats: languages, tools, responsibilities. If you genuinely have those skills, make sure the same words appear in your resume, in the skills section and in your project descriptions. If you do not have a skill, do not add it. A small mismatch is better than a claim you cannot support.</p>
+<p>You can keep a master version of your resume and make small adjustments for each application, such as changing the order of skills or the project you list first.</p>
+<h2 id="a-simple-template">A simple template</h2>
+<pre tabindex="0"><code>YOUR NAME
+City, Kerala | phone | email | linkedin.com/in/yourname | github.com/yourname
+
+SUMMARY
+One or two lines about your degree, main skills and the kind of role you want.
+
+SKILLS
+Languages: ...
+Web / Frameworks: ...
+Databases: ...
+Tools: ...
+
+PROJECTS
+Project name | technologies | link
+- What it does, in one line
+- Your part and one concrete detail
+
+INTERNSHIP / EXPERIENCE (if any)
+Company, role, dates
+- One or two lines on what you did
+
+EDUCATION
+Degree, college, university | year | CGPA or percentage
+Class 12 and Class 10 details if the employer asks
+
+CERTIFICATIONS / ACHIEVEMENTS
+- Only relevant ones
+</code></pre><h2 id="mistakes-that-cost-interviews">Mistakes that cost interviews</h2>
+<ul>
+<li><strong>Claiming skills you cannot explain.</strong> An interviewer will pick the line you are least sure about.</li>
+<li><strong>A resume that is too long or too crowded.</strong></li>
+<li><strong>An unprofessional email address,</strong> or a phone number you do not answer.</li>
+<li><strong>Broken or empty links</strong> to GitHub and portfolios. An empty GitHub profile hurts more than none.</li>
+<li><strong>Copying a template with someone else&rsquo;s wording.</strong> Interviewers see the same phrases over and over.</li>
+<li><strong>Different dates on the resume, LinkedIn and certificates.</strong></li>
+</ul>
+<h2 id="final-checklist-before-you-send-it">Final checklist before you send it</h2>
+<ul>
+<li><input disabled="" type="checkbox"> One page, saved as PDF with a clear file name</li>
+<li><input disabled="" type="checkbox"> Name, phone, email and links at the top, all working</li>
+<li><input disabled="" type="checkbox"> Skills match the role and are honest</li>
+<li><input disabled="" type="checkbox"> Two to four projects, each saying what you built and what you did</li>
+<li><input disabled="" type="checkbox"> Education is complete and consistent with your certificates</li>
+<li><input disabled="" type="checkbox"> No spelling or grammar mistakes</li>
+<li><input disabled="" type="checkbox"> No personal details that the employer did not ask for</li>
+<li><input disabled="" type="checkbox"> You can explain every single line</li>
+</ul>
+<p>When your resume is ready, the next step is knowing where to send it. See our guide on <a href="/guides/apply-technopark-infopark-cyberpark/">applying to companies in Technopark, Infopark and Cyberpark</a>, and then prepare with the <a href="/guides/fresher-it-interview-guide/">fresher interview guide</a>.</p>
+]]></content:encoded></item></channel></rss>

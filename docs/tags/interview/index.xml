@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Interview on uarehired — IT Jobs for Kerala Freshers</title><link>https://uarehired.muhammedajas.com/tags/interview/</link><description>Recent content in Interview on uarehired — IT Jobs for Kerala Freshers</description><generator>Hugo</generator><language>en-IN</language><lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0530</lastBuildDate><atom:link href="https://uarehired.muhammedajas.com/tags/interview/index.xml" rel="self" type="application/rss+xml"/><item><title>Interview Preparation Guide for Freshers: Rounds, Questions and a Study Plan</title><link>https://uarehired.muhammedajas.com/guides/fresher-it-interview-guide/</link><pubDate>Sat, 19 Dec 2026 00:00:00 +0530</pubDate><guid>https://uarehired.muhammedajas.com/guides/fresher-it-interview-guide/</guid><description>An interview preparation guide for freshers: the usual stages of fresher IT hiring in India, what each round tests, how to prepare for it, and what to check before you accept an offer.</description><content:encoded><![CDATA[<p>Every company runs its own hiring process, so no guide can tell you exactly what will happen. But most fresher IT hiring in India follows a familiar pattern. Knowing it in advance takes away a lot of the fear, and lets you spend your preparation time where it counts.</p>
+<p>This guide describes the <strong>typical</strong> stages. Always trust the details in your own interview invitation over anything here.</p>
+<h2 id="the-usual-stages">The usual stages</h2>
+<ol>
+<li><strong>Resume screening.</strong> Someone checks your qualification, skills and marks against the requirements.</li>
+<li><strong>Online test or written test.</strong> Often aptitude, logical reasoning and verbal ability, sometimes basic programming questions or a coding task. It may be held online, at a campus or at the company&rsquo;s office.</li>
+<li><strong>Technical interview.</strong> One or more conversations about your skills and projects.</li>
+<li><strong>HR interview.</strong> About you as a person: background, goals, expectations, availability.</li>
+<li><strong>Offer and verification.</strong> The company checks your documents and sometimes your background before you join.</li>
+</ol>
+<p>Smaller companies may combine rounds or skip some. Larger ones may add a managerial or client round.</p>
+<h2 id="round-1-aptitude-and-online-tests">Round 1: Aptitude and online tests</h2>
+<p>What these tests tend to cover:</p>
+<ul>
+<li><strong>Quantitative aptitude:</strong> percentages, ratios, time and work, averages, simple interest, data interpretation.</li>
+<li><strong>Logical reasoning:</strong> series, puzzles, seating arrangements, coding-decoding.</li>
+<li><strong>Verbal ability:</strong> grammar, reading passages, sentence correction.</li>
+<li><strong>Basic programming or technical MCQs:</strong> output questions, syntax, data structures, SQL queries, networking and OS basics.</li>
+</ul>
+<p>How to prepare: practise timed sets, since speed matters as much as accuracy. Check your weakest area first, and do not spend all your time on the one you already like. For coding questions, practise on a plain editor without autocomplete, because some tests do not offer it.</p>
+<h2 id="round-2-the-technical-interview">Round 2: The technical interview</h2>
+<p>Interviewers for freshers usually care less about how much you know than about whether your basics are solid and whether you can think aloud.</p>
+<p><strong>Your projects come first.</strong> Expect questions such as: What does it do? Why did you choose this technology? What was the hardest problem? What would you change now? Be ready to explain every line of your resume.</p>
+<p><strong>Core topics, depending on the role:</strong></p>
+<ul>
+<li><em>Software development:</em> one language in depth (Java, Python, C++, JavaScript or whichever you listed), object-oriented concepts, arrays and strings, simple algorithms such as sorting and searching, SQL and database basics.</li>
+<li><em>Testing and QA:</em> software development life cycle, test case writing, bug life cycle, the difference between manual and automation testing, basic SQL.</li>
+<li><em>Support, system and cloud roles:</em> Linux basic commands, networking basics such as IP, DNS and HTTP, how you would troubleshoot a problem step by step, and how you handle tickets or customer questions.</li>
+<li><em>Data and reporting roles:</em> SQL joins and grouping, Excel or a BI tool, how you would check data for errors.</li>
+</ul>
+<p><strong>Tips for the conversation:</strong></p>
+<ul>
+<li>If you do not know an answer, say so, and then explain how you would find it or what you do know that is close. Guessing confidently and being wrong is worse than honest reasoning.</li>
+<li>When given a problem, talk through your approach before writing. Interviewers are listening for how you think.</li>
+<li>Ask a question when the problem is unclear. It shows care, not weakness.</li>
+</ul>
+<h2 id="round-3-the-hr-interview">Round 3: The HR interview</h2>
+<p>Typical questions:</p>
+<ul>
+<li>Tell me about yourself.</li>
+<li>Why this company, and why this role?</li>
+<li>What are your strengths and weaknesses?</li>
+<li>Where do you see yourself in a few years?</li>
+<li>Are you willing to relocate or work in shifts?</li>
+<li>Do you have any other offers or pending interviews?</li>
+<li>What are your salary expectations?</li>
+</ul>
+<p>How to answer well:</p>
+<ul>
+<li><strong>Tell me about yourself:</strong> keep it to about a minute. Your degree, your main skills, one project you are proud of, and why you want this role.</li>
+<li><strong>Why this company:</strong> look at the company website beforehand, and mention something specific such as its domain, clients or products. Generic answers sound like generic preparation.</li>
+<li><strong>Salary:</strong> it helps to know the usual range for freshers in that role and city before you go in. You can say you are open to the company&rsquo;s standard fresher package, or give a reasonable range. Never invent past pay.</li>
+<li><strong>Strengths and weaknesses:</strong> give real examples. A weakness that you are actively working on is better than a fake one.</li>
+</ul>
+<h2 id="before-the-day">Before the day</h2>
+<ul>
+<li>Confirm the time, address or meeting link, and the name of the person you are meeting. Check the address on the company&rsquo;s official site.</li>
+<li>Carry copies of your resume, photo ID, mark sheets and certificates, in a clean folder.</li>
+<li>For an online interview, test your internet connection, camera, microphone and a quiet background in advance.</li>
+<li>Dress neatly. You do not need a formal suit for most IT interviews, but you do need to look prepared.</li>
+<li>Sleep well. You will think better than you would after a night of last-minute cramming.</li>
+</ul>
+<h2 id="after-the-interview">After the interview</h2>
+<ul>
+<li>Send a short thank-you email if you have the interviewer&rsquo;s address.</li>
+<li>If you are told that you will hear back in a week and you do not, a single polite follow-up is fine.</li>
+<li>Keep applying elsewhere until you have a written offer in your hands.</li>
+</ul>
+<h2 id="before-you-accept-an-offer">Before you accept an offer</h2>
+<p>Read the offer letter fully and check these things:</p>
+<ul>
+<li>The <strong>job role, location, joining date</strong> and <strong>salary breakdown</strong> match what was discussed.</li>
+<li>Whether there is a <strong>probation or training period</strong>, and what happens to pay and employment during it.</li>
+<li>Whether there is a <strong>service agreement or bond</strong>, and its duration, amount and conditions. If there is one, ask for it in writing and read all of it before you sign.</li>
+<li>That you were <strong>never asked to pay anything</strong>. If you were, see our guide to <a href="/guides/spot-fake-job-offers/">spotting fake job offers</a>.</li>
+<li>That the letter really came from the company, confirmed through its official HR contact.</li>
+</ul>
+<h2 id="a-study-plan-for-two-weeks">A study plan for two weeks</h2>
+<ul>
+<li><strong>Days 1 to 3:</strong> rewrite your resume, and write short notes explaining each project.</li>
+<li><strong>Days 4 to 8:</strong> one core subject a day (a programming language, database, operating system, networking), plus 30 minutes of aptitude practice every day.</li>
+<li><strong>Days 9 to 11:</strong> practise mock interviews with a friend, answering aloud and timing yourself.</li>
+<li><strong>Days 12 to 13:</strong> research the company, prepare your HR answers and questions you want to ask them.</li>
+<li><strong>Day 14:</strong> light revision, organise documents, and rest.</li>
+</ul>
+<p>Questions you can ask at the end show interest. For example: What does a typical first month look like for someone in this role? What training do new joiners get? How is performance reviewed?</p>
+<p>Finally, treat every interview, including the ones you do not clear, as practice. Each one tells you what to prepare next. And when you are ready to apply, build your resume with the <a href="/guides/fresher-resume-checklist/">resume checklist</a> and find openings through the <a href="/guides/apply-technopark-infopark-cyberpark/">IT parks guide</a>.</p>
+]]></content:encoded></item></channel></rss>
