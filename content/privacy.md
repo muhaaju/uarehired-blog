@@ -18,18 +18,18 @@ uarehired is a static website hosted on GitHub Pages at [uarehired.muhammedajas.
 
 **Server logs:** GitHub Pages records standard access logs (IP address, browser, URL, timestamp) for security and abuse prevention. We do not control or access these logs. See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Cookies:** This site currently sets no first-party cookies. If Google AdSense is enabled in the future, it will set advertising cookies (see below).
+**Cookies:** This site sets no first-party cookies. Google and its advertising partners set cookies when ads are shown (see below).
 
-## Advertising (Google AdSense — not yet active)
+## Advertising (Google AdSense)
 
-We plan to apply for Google AdSense to cover hosting and operating costs. When AdSense is active:
+This site uses Google AdSense to show ads and cover hosting and operating costs. Ads may not appear until Google has approved the site.
 
-- Google will set cookies to serve personalised ads based on your interests.
-- You can opt out at [adssettings.google.com](https://adssettings.google.com).
-- A consent banner will be shown to visitors in regions requiring consent under applicable law.
-- Our ads.txt file at the root domain declares authorised sellers.
+- Google and its partners use cookies to serve ads, including ads based on your earlier visits to this and other websites. Read how Google uses data from sites that use its services at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
+- You can opt out of personalised advertising at [adssettings.google.com](https://adssettings.google.com), or visit [aboutads.info](https://www.aboutads.info) to opt out of third-party vendors' use of cookies for personalised advertising.
+- Where the law requires consent, a consent message is shown to visitors before advertising cookies are set.
+- Our ads.txt file at the root domain lists the sellers authorised to sell our ad space.
 
-Until AdSense is approved and activated, **no advertising cookies are set**.
+The privacy and legal pages (About, Contact, Privacy and Disclaimer) carry no ads.
 
 ## Analytics
 

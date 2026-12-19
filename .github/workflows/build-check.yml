@@ -24,23 +24,23 @@ jobs:
       - name: Build the site as it is
         run: hugo --minify --destination /tmp/site
 
-      - name: No AdSense script while no publisher ID is set
+      - name: AdSense script is on the pages, never on the legal pages
         run: |
-          if grep -rq "adsbygoogle.js" /tmp/site; then
-            echo "AdSense script found although publisher_id is empty"; exit 1
-          fi
-
-      - name: AdSense script appears with an ID, but never on the legal pages
-        run: |
-          printf '[params.ads]\n  publisher_id = "ca-pub-1234567890123456"\n' > /tmp/ads-test.toml
-          hugo --minify --config hugo.toml,/tmp/ads-test.toml --destination /tmp/site-ads
-          grep -q "adsbygoogle.js?client=ca-pub-1234567890123456" /tmp/site-ads/index.html
+          grep -q "adsbygoogle.js?client=ca-pub-9278358468645809" /tmp/site/index.html
           for page in about contact privacy disclaimer; do
-            if grep -q "adsbygoogle.js" "/tmp/site-ads/$page/index.html"; then
+            if grep -q "adsbygoogle.js" "/tmp/site/$page/index.html"; then
               echo "AdSense script found on the $page page"; exit 1
             fi
           done
           echo "AdSense script checks passed"
+
+      - name: No AdSense script when the publisher ID is empty
+        run: |
+          printf '[params.ads]\n  publisher_id = ""\n' > /tmp/ads-off.toml
+          hugo --minify --config hugo.toml,/tmp/ads-off.toml --destination /tmp/site-off
+          if grep -rq "adsbygoogle.js" /tmp/site-off; then
+            echo "AdSense script found although publisher_id is empty"; exit 1
+          fi
 
       - uses: actions/setup-python@v5
         with:
