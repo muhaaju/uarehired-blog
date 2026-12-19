@@ -34,6 +34,31 @@ jobs:
           done
           echo "AdSense script checks passed"
 
+      - name: Guides are built, listed, carry the AdSense script and link only to pages that exist
+        run: |
+          for page in apply-technopark-infopark-cyberpark spot-fake-job-offers fresher-resume-checklist fresher-it-interview-guide; do
+            test -f "/tmp/site/guides/$page/index.html"
+            grep -q "adsbygoogle.js?client=ca-pub-9278358468645809" "/tmp/site/guides/$page/index.html"
+            grep -q "/guides/$page/" /tmp/site/guides/index.html
+          done
+          python3 - <<'PY'
+          import glob, os, re, sys
+          bad = []
+          for f in glob.glob("/tmp/site/guides/**/index.html", recursive=True):
+              html = open(f, encoding="utf-8").read()
+              for link in re.findall(r'href=["\']?(/[^"\' >#?]*)', html):
+                  target = "/tmp/site" + link
+                  if os.path.isdir(target) and os.path.exists(os.path.join(target, "index.html")):
+                      continue
+                  if os.path.exists(target):
+                      continue
+                  bad.append((f, link))
+          for f, link in bad:
+              print("broken link in", f, ":", link)
+          sys.exit(1 if bad else 0)
+          PY
+          echo "Guides checks passed"
+
       - name: No AdSense script when the publisher ID is empty
         run: |
           printf '[params.ads]\n  publisher_id = ""\n' > /tmp/ads-off.toml
