@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "2026-12-26-automation-engineer-nexora-academy-p-ltd-kl-india",
+    "job_id": "04a4c5851046",
+    "title": "Automation Engineer",
+    "company": "Nexora Academy p.ltd",
+    "location": "KL, India",
+    "area": "Other",
+    "category": "it",
+    "role_category": "Software Dev",
+    "roles": [
+      "Software Dev"
+    ],
+    "apply_url": "https://in.indeed.com/viewjob?jk=b1c4deb7cf0f6d37",
+    "source_url": "https://in.indeed.com/viewjob?jk=b1c4deb7cf0f6d37",
+    "posted_date": "2026-12-26",
+    "summary": "AI Automation Engineer role at Nexora Academy in Kerala, suitable for freshers interested in AI and workflow automation.",
+    "is_mnc": false,
+    "location_city": "KL",
+    "locations": [
+      "KL"
+    ],
+    "experience": "Fresher"
+  },
+  {
+    "slug": "2026-12-26-senior-data-systems-software-engineer-oracle-ka-india",
+    "job_id": "ab7e52ceef49",
+    "title": "Senior Data Systems Software Engineer",
+    "company": "Oracle",
+    "location": "KA, India",
+    "area": "Other",
+    "category": "it",
+    "role_category": "Software Dev",
+    "roles": [
+      "Software Dev"
+    ],
+    "apply_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/354930",
+    "source_url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/354930",
+    "posted_date": "2026-12-26",
+    "summary": "Senior Data Systems Software Engineer or Intern role at Oracle in Bengaluru working on AI database agent workflows.",
+    "is_mnc": true,
+    "location_city": "KA",
+    "locations": [
+      "KA"
+    ],
+    "experience": "Fresher"
+  },
+  {
+    "slug": "2026-12-26-site-reliability-engineer-apple-ka-india",
+    "job_id": "91a338cb8a98",
+    "title": "Site Reliability Engineer",
+    "company": "Apple",
+    "location": "KA, India",
+    "area": "Other",
+    "category": "it",
+    "role_category": "Other IT",
+    "roles": [
+      "Other IT"
+    ],
+    "apply_url": "https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200701539-0321-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200701539-0321%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3Da58aaaa9-ffda-11f1-b82e-795d81358516%26rx_job%3D200701539-0321-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261226T000438Z%26rx_vp%3Dcpc",
+    "source_url": "https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200701539-0321-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200701539-0321%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3Da58aaaa9-ffda-11f1-b82e-795d81358516%26rx_job%3D200701539-0321-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261226T000438Z%26rx_vp%3Dcpc",
+    "posted_date": "2026-12-26",
+    "summary": "Fresher role at Apple — KA, India.",
+    "is_mnc": false,
+    "location_city": "KA",
+    "locations": [
+      "KA"
+    ],
+    "experience": "Fresher"
+  }
+]
