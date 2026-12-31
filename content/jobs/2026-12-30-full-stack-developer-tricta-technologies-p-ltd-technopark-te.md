@@ -12,7 +12,7 @@ area: "Technopark"
 category: "it"
 job_type: ""
 role_category: "Software Dev"
-qualification: "Not mentioned by the employer"
+qualification: "Check the employer's posting"
 experience: "Fresher"
 gender_restriction: "none"
 
@@ -42,6 +42,6 @@ Full Stack Developer role at Tricta Technologies Technopark Trivandrum welcoming
 **Company:** Tricta Technologies (P) Ltd (Technopark)
 **Location:** Technopark, Thiruvananthapuram, Kerala
 **Role:** Software Dev
-**Qualification:** Not mentioned by the employer
+**Qualification:** Check the employer's posting
 **Experience:** Fresher
 **Salary:** Not mentioned by the employer
